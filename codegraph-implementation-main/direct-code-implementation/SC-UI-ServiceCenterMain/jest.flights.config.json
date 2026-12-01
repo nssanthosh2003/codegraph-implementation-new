@@ -1,0 +1,39 @@
+{
+  "displayName": "flights-tests",
+  "testMatch": [
+    "**/test/modules/prime-booking/components/flights/**/*.test.ts",
+    "**/test/modules/prime-booking/components/flights/**/*.test.tsx"
+  ],
+  "collectCoverageFrom": [
+    "src/modules/prime-booking/components/flights/**/*.{ts,tsx}",
+    "!src/modules/prime-booking/components/flights/components/flight-search/**",
+    "!src/modules/prime-booking/components/flights/**/*.css.ts",
+    "!src/modules/prime-booking/components/flights/**/index.ts",
+    "!src/modules/prime-booking/components/flights/**/*.models.ts"
+  ],
+  "coverageThreshold": {
+    "global": {
+      "branches": 85,
+      "functions": 85,
+      "lines": 85,
+      "statements": 85
+    }
+  },
+  "coverageDirectory": "coverage/flights",
+  "coverageReporters": ["text", "text-summary"],
+  "setupFilesAfterEnv": ["<rootDir>/test/setup.ts"],
+  "moduleNameMapper": {
+    "^@/(.*)$": "<rootDir>/src/$1",
+    "\\.(css|less|scss|sass)$": "identity-obj-proxy"
+  },
+  "transform": {
+    "^.+\\.(ts|tsx)$": ["ts-jest", {
+      "tsconfig": {
+        "jsx": "react",
+        "esModuleInterop": true,
+        "allowSyntheticDefaultImports": true
+      }
+    }]
+  },
+  "testEnvironment": "jsdom"
+}

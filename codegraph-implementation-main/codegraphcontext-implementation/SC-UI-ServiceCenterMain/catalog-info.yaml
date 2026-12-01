@@ -1,0 +1,19 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: SC-UI-ServiceCenterMain
+  description: ServiceCenterMain with UI components, and Storybook integration
+  links:
+    - url: https://servicecenter-ui-dccgatctdccbdbeu.eastus2-01.azurewebsites.net/storybook/index.html
+      title: Storybook
+      icon: dashboard
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+    github.com/project-slug: NevioServiceCenter/SC-UI-ServiceCenterMain
+    backstage.io/storybook-url: https://servicecenter-ui-dccgatctdccbdbeu.eastus2-01.azurewebsites.net/storybook/index.html
+    azure.com/microsoft-web-sites: ServiceCenter-UI
+spec:
+  type: website
+  owner: "group:default/developers"
+  lifecycle: development
+  system: "servicecenter"

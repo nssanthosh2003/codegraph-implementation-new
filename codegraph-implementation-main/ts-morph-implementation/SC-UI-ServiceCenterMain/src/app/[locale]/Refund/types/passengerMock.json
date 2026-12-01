@@ -1,0 +1,22 @@
+{
+    "data":[
+    {
+        "passengerID": "PT1",
+        "firstName": "Nirmal",
+        "lastName": "John",
+        "passengerType": "ADT"
+    },
+    {
+        "passengerID": "PT2",
+        "firstName": "Jemima",
+        "lastName": "John",
+        "passengerType": "ADT"
+    },
+    {
+        "passengerID": "PT3",
+        "firstName": "Joshua",
+        "lastName": "John",
+        "passengerType": "ADT"
+    }
+ ]
+}

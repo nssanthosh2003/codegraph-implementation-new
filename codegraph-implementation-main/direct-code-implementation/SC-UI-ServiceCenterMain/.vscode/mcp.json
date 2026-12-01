@@ -1,0 +1,9 @@
+{
+	"servers": {
+		"azure-devops": {
+			"url": "https://mcp.dev.azure.com/tcsagentassist",
+			"type": "http"
+		}
+	},
+	"inputs": []
+}

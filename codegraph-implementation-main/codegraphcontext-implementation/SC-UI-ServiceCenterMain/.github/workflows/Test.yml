@@ -1,0 +1,78 @@
+name: To Access Playwright
+on: 
+  push: 
+    branches: 
+      - dev-components
+                
+  workflow_dispatch:
+
+env:
+  COOKIE_TOKEN: ${{ secrets.COOKIE_TOKEN }}
+permissions:
+  actions: read
+  contents: write
+jobs:
+  Sanity-Test:
+    runs-on: ubuntu-latest
+    permissions: 
+      contents: write
+    steps: 
+      - name: Checkout the Repo
+        uses: actions/checkout@v4
+        with:
+          repository: NevioServiceCenter/Playwright_UI_Automation
+          token: ${{ secrets.PAT_TOKEN }}
+          path: playwright
+      - name: Set the Node version
+        uses: actions/setup-node@v3
+        with:
+          node-version: 22.x
+      - name: run npm install
+        run: |
+          pwd
+          ls
+          echo "Details"
+          pushd playwright
+          echo "--Installing Node Modules--"
+          npm install
+          ls
+      - name: Execute Test
+        run: |
+          cd playwright
+          echo "----To executing tests----" 
+          # npx playwright test sanity/test --retries=1
+          npx playwright test sanity/tests --headed
+          # echo "------Showing result -----" 
+          # npx allure generate allure-results --clear  -o allure-report
+          # npx allure open allure-report
+          # pwd
+        # continue-on-error: true
+      - name: Showing result
+        run: |
+          echo "------Showing result -----" 
+          ls
+          pwd
+          cd playwright
+          npx allure generate allure-results --clean -o allure-report
+          cd allure-report
+          echo " ---- showing allure report----- "
+          ls 
+      - name: Uploading Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Report
+          path: ./playwright/allure-report
+      - name: Verify Allure Report Folder
+        run: ls -R playwright/allure-report
+        
+      - name: Github pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./playwright/allure-report
+      - name: Result URL
+        run: |
+          echo "https://laughing-funicular-ezzqvn3.pages.github.io/"
+        
+      
+      

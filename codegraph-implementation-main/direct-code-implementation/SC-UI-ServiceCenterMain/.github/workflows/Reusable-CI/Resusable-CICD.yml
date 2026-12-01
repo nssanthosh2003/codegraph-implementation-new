@@ -1,0 +1,122 @@
+name: Build and Deploy the UI Code
+on:
+  workflow_call:
+    inputs:
+      environment:
+        type: string
+      branch:
+        type: string
+      app-service-name:
+        type: string
+jobs:
+  Version-bump-and-build:
+    runs-on: ubuntu-latest
+    permissions: 
+      contents: write
+      id-token: write
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+          depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set Up Node Js
+        uses:  actions/setup-node@v3
+        with:
+          node-version: '22.x'
+          
+      # - name: Configure git
+      #   run: |
+      #     git config user.name "github-actions[bot]"
+      #     git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      # - name: Bump version (patch)
+      #   run: |
+      #     npm version patch --no-git-tag-version
+
+      # - name: Get version
+      #   id: get_version
+      #   run: |
+      #     VERSION=$(jq -r .version package.json)
+      #     echo "VERSION=$VERSION" >> $GITHUB_OUTPUT
+        
+      # - name: Commit and push version bump
+      #   run: |
+      #     git add package.json
+      #     git commit -m "chore: bump version to v${{ steps.get_version.outputs.VERSION }} [skip ci]"
+      #     git push origin HEAD:${{ github.ref_name }}
+      
+      - name: Install Dependencies Build and Test
+        run: |
+          npm install --legacy-peer-deps
+          echo " Package install Success"
+          npm run build
+          echo "----Build Success----"
+          mkdir -p build/standalone
+          cp -r .next/standalone/* build/standalone/
+          cp -r .next build/standalone/.next/
+          cp -r public build/standalone/
+          
+      # - name: SonarQube Analysis
+      #   uses: sonarsource/sonarqube-scan-action@v5.2.0
+    
+    
+      # - name: Sonare Gateway Check
+      #   uses: sonarsource/sonarqube-quality-gate-action@master
+    
+    
+      # - name: Remove Dev Dependencies
+      #   shell: bash
+      #   run: |
+      #     pushd './${{ env.DIRECTORY}}'
+      #     # npm prune --production
+      #     popd
+      
+      - name: Zip Artifact for Deployment
+        run: | 
+          zip Build.zip ./*  -r -x "node_modules/*"
+          ls -la
+
+      - name: Upload as Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Build-Artifact
+          path: Build.zip
+
+  Deployment:
+    runs-on: ubuntu-latest
+    environment: 
+        name: ${{ inputs.environment }}
+    permissions:
+      id-token: write
+      contents: read 
+    steps:
+      - name: Download Artifact 
+        uses: actions/download-artifact@v4
+        with:
+          name: Build-Artifact
+
+      - name: Unzip artifact for deployment
+        run: unzip -o Build.zip -d $GITHUB_WORKSPACE
+
+      - name: Login to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: "Deploy to Azure Web App"
+        id: deploy-to-webapp
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ inputs.app-service-name }}
+          slot-name: "Production"
+          package: ./build/standalone
+        
+  
+          
+          
+    

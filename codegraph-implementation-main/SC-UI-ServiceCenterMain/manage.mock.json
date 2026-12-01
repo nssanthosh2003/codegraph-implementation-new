@@ -1,0 +1,627 @@
+{
+    "data": {
+        "retrieveOrder": {
+            "response": {
+                "id": "7WN8K8",
+                "creationDateTime": "2026-05-22T08:04:00.000Z",
+                "pnrId": "AY105C7974ADZ",
+                "expirationDateTime": "2026-05-22T10:14:00.000Z",
+                "paymentTimeLimit": "2026-05-22T11:14:00.000+01:00",
+                "price": {
+                    "unitPrices": [
+                        {
+                            "travelerIds": [
+                                "PT1"
+                            ],
+                            "flightIds": [
+                                "ST1",
+                                "ST2",
+                                "ST3"
+                            ],
+                            "prices": [
+                                {
+                                    "base": {
+                                        "value": 612,
+                                        "currencyCode": "EUR"
+                                    },
+                                    "total": {
+                                        "value": 821.41,
+                                        "currencyCode": "EUR"
+                                    },
+                                    "taxes": [
+                                        {
+                                            "value": 6.7,
+                                            "currencyCode": "EUR",
+                                            "code": "YQAC"
+                                        },
+                                        {
+                                            "value": 1.43,
+                                            "currencyCode": "EUR",
+                                            "code": "YRVA"
+                                        },
+                                        {
+                                            "value": 0.09,
+                                            "currencyCode": "EUR",
+                                            "code": "YRVB"
+                                        },
+                                        {
+                                            "value": 117.58,
+                                            "currencyCode": "EUR",
+                                            "code": "GBAD"
+                                        },
+                                        {
+                                            "value": 26.57,
+                                            "currencyCode": "EUR",
+                                            "code": "UBAS"
+                                        },
+                                        {
+                                            "value": 6.14,
+                                            "currencyCode": "EUR",
+                                            "code": "WLCO"
+                                        },
+                                        {
+                                            "value": 0.9,
+                                            "currencyCode": "EUR",
+                                            "code": "XUAV"
+                                        }
+                                    ],
+                                    "totalTaxes": {
+                                        "value": 159.41,
+                                        "currencyCode": "EUR"
+                                    },
+                                    "totalRefundableTaxes": null,
+                                    "fees": [
+                                        {
+                                            "value": 50,
+                                            "currencyCode": "EUR",
+                                            "nature": "ticketing"
+                                        }
+                                    ],
+                                    "totalFees": {
+                                        "value": 50,
+                                        "currencyCode": "EUR"
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "totalPrices": [
+                        {
+                            "base": {
+                                "value": 612,
+                                "currencyCode": "EUR"
+                            },
+                            "total": {
+                                "value": 821.41,
+                                "currencyCode": "EUR"
+                            },
+                            "totalTaxes": {
+                                "value": 159.41,
+                                "currencyCode": "EUR"
+                            },
+                            "totalRefundableTaxes": null,
+                            "totalFees": {
+                                "value": 50,
+                                "currencyCode": "EUR"
+                            }
+                        }
+                    ]
+                },
+                "connections": [
+                    {
+                        "originLocationCode": "LHR",
+                        "destinationLocationCode": "MAA",
+                        "flights": [
+                            {
+                                "id": "ST1",
+                                "cabin": "Economy",
+                                "bookingClass": "N",
+                                "statusCode": "HK",
+                                "connectionTime": 11700,
+                                "fareFamilyCode": "Economy Classic"
+                            },
+                            {
+                                "id": "ST2",
+                                "cabin": "Economy",
+                                "bookingClass": "N",
+                                "statusCode": "HK",
+                                "connectionTime": 7800,
+                                "fareFamilyCode": "Economy Classic"
+                            },
+                            {
+                                "id": "ST3",
+                                "cabin": "Economy",
+                                "bookingClass": "W",
+                                "statusCode": "HK",
+                                "connectionTime": null,
+                                "fareFamilyCode": "Economy Classic"
+                            }
+                        ],
+                        "duration": 70200
+                    }
+                ],
+                "passengers": [
+                    {
+                        "passengerTypeCode": "ADT",
+                        "id": "PT1",
+                        "identityDetails": {
+                            "firstName": "Dinesh",
+                            "lastName": "Kumar",
+                            "title": "MR",
+                            "nameType": "universal",
+                            "isPreferred": true,
+                            "dateOfBirth": "2000-08-08",
+                            "accompanyingTravelerId": null
+                        },
+                        "contactDetails": {
+                            "mobile": [
+                                {
+                                    "countryCode": null,
+                                    "number": "5678",
+                                    "purpose": "standard"
+                                },
+                                {
+                                    "countryCode": null,
+                                    "number": "5678",
+                                    "purpose": "notification"
+                                },
+                                {
+                                    "countryCode": null,
+                                    "number": "5678",
+                                    "purpose": "notification"
+                                }
+                            ],
+                            "landline": [],
+                            "email": [
+                                {
+                                    "emailAddress": "2824862@TCS.COM",
+                                    "purpose": "standard"
+                                },
+                                {
+                                    "emailAddress": "2824862@TCS.COM",
+                                    "purpose": "notification"
+                                },
+                                {
+                                    "emailAddress": "2824862@TCS.COM",
+                                    "purpose": "notification"
+                                }
+                            ],
+                            "address": []
+                        },
+                        "emergencyContactDetails": {
+                            "mobile": [],
+                            "landline": []
+                        }
+                    }
+                ],
+                "services": null,
+                "seats": [
+                    {
+                        "id": "OT11",
+                        "flightId": "ST3",
+                        "statusCode": "HK",
+                        "seatSelections": [
+                            {
+                                "seatNumber": "29E",
+                                "travelerId": "PT1",
+                                "isChargeable": false
+                            }
+                        ],
+                        "price": null
+                    },
+                    {
+                        "id": "TSM30",
+                        "flightId": "ST1",
+                        "statusCode": "HK",
+                        "seatSelections": [
+                            {
+                                "seatNumber": "22G",
+                                "travelerId": "PT1",
+                                "isChargeable": true
+                            }
+                        ],
+                        "price": {
+                            "unitPrices": [
+                                {
+                                    "travelerIds": [
+                                        "PT1"
+                                    ],
+                                    "flightIds": [
+                                        "ST1"
+                                    ],
+                                    "prices": [
+                                        {
+                                            "baseAmount": 65,
+                                            "totalAmount": 65,
+                                            "currencyCode": "EUR",
+                                            "baseAmountDetails": null,
+                                            "taxes": null,
+                                            "totalTaxes": 0,
+                                            "surcharges": null,
+                                            "totalSurcharges": null,
+                                            "fees": null,
+                                            "totalFees": null
+                                        }
+                                    ]
+                                }
+                            ],
+                            "totalPrices": [
+                                {
+                                    "baseAmount": 65,
+                                    "totalAmount": 65,
+                                    "currencyCode": "EUR",
+                                    "baseAmountDetails": null,
+                                    "taxes": null,
+                                    "totalTaxes": 0,
+                                    "surcharges": null,
+                                    "totalSurcharges": null,
+                                    "fees": null,
+                                    "totalFees": null
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "remarks": [
+                    {
+                        "type": "GeneralRemark",
+                        "text": "FAREFAMILYCODES ECLASIC9"
+                    }
+                ],
+                "eligibilities": {
+                    "acknowledge": [
+                        {
+                            "airBoundId": "1",
+                            "disruption": {
+                                "isEligible": false,
+                                "nonEligibilityReasons": [
+                                    {
+                                        "code": "50006",
+                                        "title": "No disruption to acknowledge."
+                                    }
+                                ]
+                            },
+                            "waitlistConfirmation": {
+                                "isEligible": false,
+                                "nonEligibilityReasons": [
+                                    {
+                                        "code": "39408",
+                                        "title": "Acknowledge waitlist confirmation functionality is not enabled."
+                                    }
+                                ]
+                            },
+                            "seats": {
+                                "isEligible": false,
+                                "nonEligibilityReasons": [
+                                    {
+                                        "code": "39408",
+                                        "title": "Acknowledge seat functionality is not enabled."
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "cancel": {
+                        "isEligible": true
+                    },
+                    "cancelAndRefund": {
+                        "isEligible": false,
+                        "nonEligibilityReasons": [
+                            {
+                                "code": "006",
+                                "title": "No e-tickets eligible for refund were found."
+                            }
+                        ]
+                    },
+                    "change": [
+                        {
+                            "airBoundId": "1",
+                            "flightIds": [
+                                "ST1",
+                                "ST2",
+                                "ST3"
+                            ],
+                            "isEligible": false,
+                            "nonEligibilityReasons": null,
+                            "nonEligibilityReason": "ticketProblem",
+                            "isPenaltyApplied": null,
+                            "isRouteChangeAllowed": null,
+                            "waiverCodes": null
+                        }
+                    ]
+                },
+                "paymentInfo": null,
+                "dataList": {
+                    "location": {
+                        "LHR": {
+                            "countryCode": "GB",
+                            "type": "airport",
+                            "cityCode": "LON",
+                            "timeZone": "UTC+0100",
+                            "airportName": "HEATHROW"
+                        },
+                        "LON": {
+                            "countryCode": "GB",
+                            "type": "city",
+                            "cityCode": "LON",
+                            "cityName": "LONDON",
+                            "timeZone": "UTC+0100"
+                        },
+                        "DEL": {
+                            "countryCode": "IN",
+                            "type": "airport",
+                            "cityCode": "DEL",
+                            "cityName": "DELHI",
+                            "timeZone": "UTC+0530",
+                            "airportName": "INDIRA GANDHI INTL"
+                        },
+                        "MAA": {
+                            "countryCode": "IN",
+                            "type": "airport",
+                            "cityCode": "MAA",
+                            "cityName": "CHENNAI",
+                            "timeZone": "UTC+0530",
+                            "airportName": "CHENNAI INTERNATIONAL"
+                        },
+                        "HEL": {
+                            "countryCode": "FI",
+                            "type": "airport",
+                            "cityCode": "HEL",
+                            "cityName": "HELSINKI",
+                            "timeZone": "UTC+0300",
+                            "airportName": "HELSINKI VANTAA"
+                        }
+                    },
+                    "flights": {
+                        "ST2": {
+                            "marketingAirlineCode": "AY",
+                            "operatingAirlineCode": "AY",
+                            "marketingFlightNumber": "121",
+                            "departure": {
+                                "locationCode": "HEL",
+                                "dateTime": "2026-06-17T18:30:00.000+03:00"
+                            },
+                            "arrival": {
+                                "locationCode": "DEL",
+                                "dateTime": "2026-06-18T05:20:00.000+05:30"
+                            },
+                            "aircraftCode": "333",
+                            "duration": 30000,
+                            "isOpenSegment": false,
+                            "isSecureFlight": false
+                        },
+                        "ST1": {
+                            "marketingAirlineCode": "AY",
+                            "operatingAirlineCode": "AY",
+                            "marketingFlightNumber": "1332",
+                            "departure": {
+                                "locationCode": "LHR",
+                                "dateTime": "2026-06-17T10:20:00.000+01:00",
+                                "terminal": "3"
+                            },
+                            "arrival": {
+                                "locationCode": "HEL",
+                                "dateTime": "2026-06-17T15:15:00.000+03:00",
+                                "terminal": "3"
+                            },
+                            "aircraftCode": "359",
+                            "duration": 10500,
+                            "isOpenSegment": false,
+                            "isSecureFlight": false
+                        },
+                        "ST3": {
+                            "marketingAirlineCode": "AI",
+                            "operatingAirlineCode": "AI",
+                            "marketingFlightNumber": "2833",
+                            "departure": {
+                                "locationCode": "DEL",
+                                "dateTime": "2026-06-18T07:30:00.000+05:30",
+                                "terminal": "3"
+                            },
+                            "arrival": {
+                                "locationCode": "MAA",
+                                "dateTime": "2026-06-18T10:20:00.000+05:30",
+                                "terminal": "3"
+                            },
+                            "aircraftCode": "32N",
+                            "duration": 10200,
+                            "isOpenSegment": false,
+                            "isSecureFlight": false
+                        }
+                    },
+                    "bookingStatus": {
+                        "HK": {
+                            "name": "Holding confirmed"
+                        }
+                    },
+                    "currency": {
+                        "EUR": {
+                            "name": "EURO",
+                            "decimalPlaces": 2
+                        },
+                        "NUC": {
+                            "name": "NEUTRAL UNIT CU",
+                            "decimalPlaces": 0
+                        }
+                    },
+                    "country": {
+                        "FI": "FINLAND",
+                        "IN": "INDIA",
+                        "GB": "UNITED KINGDOM"
+                    },
+                    "airline": {
+                        "AY": "FINNAIR",
+                        "AI": "AIR INDIA"
+                    },
+                    "aircraft": {
+                        "333": "AIRBUS A330-300",
+                        "359": "AIRBUS A350-900",
+                        "32N": "AIRBUS A320NEO"
+                    },
+                    "tax": {
+                        "YQAC": "YQAC",
+                        "UBAS": "UBAS",
+                        "WLCO": "WLCO",
+                        "XUAV": "XUAV",
+                        "YRVB": "YRVB",
+                        "YRVA": "YRVA",
+                        "GBAD": "GBAD"
+                    },
+                    "meal": {
+                        "C": "ALCOHOLIC BEVERAGES COMPLIMENTARY",
+                        "G": "FOOD AND BEVERAGES FOR PURCHASE",
+                        "H": "HOT MEAL"
+                    }
+                },
+                "farePerPassenger": [
+                    {
+                        "id": "PT1",
+                        "air": {
+                            "price": {
+                                "unitPrices": null,
+                                "totalPrices": [
+                                    {
+                                        "base": 612,
+                                        "total": 821.41,
+                                        "taxes": [
+                                            {
+                                                "value": 6.7,
+                                                "code": "YQAC",
+                                                "category": null
+                                            },
+                                            {
+                                                "value": 1.43,
+                                                "code": "YRVA",
+                                                "category": null
+                                            },
+                                            {
+                                                "value": 0.09,
+                                                "code": "YRVB",
+                                                "category": null
+                                            },
+                                            {
+                                                "value": 117.58,
+                                                "code": "GBAD",
+                                                "category": null
+                                            },
+                                            {
+                                                "value": 26.57,
+                                                "code": "UBAS",
+                                                "category": null
+                                            },
+                                            {
+                                                "value": 6.14,
+                                                "code": "WLCO",
+                                                "category": null
+                                            },
+                                            {
+                                                "value": 0.9,
+                                                "code": "XUAV",
+                                                "category": null
+                                            }
+                                        ],
+                                        "totalTaxes": 159.41,
+                                        "totalRefundableTaxes": null,
+                                        "fees": [
+                                            {
+                                                "value": 50,
+                                                "code": null,
+                                                "nature": "ticketing"
+                                            }
+                                        ],
+                                        "totalFees": 50,
+                                        "totalSurcharges": null,
+                                        "surcharges": null,
+                                        "discount": null,
+                                        "currencyCode": null
+                                    }
+                                ]
+                            },
+                            "connections": [
+                                {
+                                    "originLocationCode": "LHR",
+                                    "destinationLocationCode": "MAA",
+                                    "flights": null,
+                                    "duration": 70200,
+                                    "formattedDuration": null
+                                }
+                            ]
+                        },
+                        "passengerType": "ADT",
+                        "price": {
+                            "unitPrices": null,
+                            "totalPrices": [
+                                {
+                                    "base": 677,
+                                    "total": 886.41,
+                                    "taxes": null,
+                                    "totalTaxes": 159.41,
+                                    "totalRefundableTaxes": null,
+                                    "fees": null,
+                                    "totalFees": 50,
+                                    "totalSurcharges": null,
+                                    "surcharges": null,
+                                    "discount": null,
+                                    "currencyCode": null
+                                }
+                            ]
+                        },
+                        "seats": [
+                            {
+                                "id": "OT11",
+                                "flightId": "ST3",
+                                "seatSelections": [
+                                    {
+                                        "seatNumber": "29E",
+                                        "travelerId": "PT1",
+                                        "isChargeable": false
+                                    }
+                                ],
+                                "statusCode": "HK",
+                                "price": null
+                            },
+                            {
+                                "id": "TSM30",
+                                "flightId": "ST1",
+                                "seatSelections": [
+                                    {
+                                        "seatNumber": "22G",
+                                        "travelerId": "PT1",
+                                        "isChargeable": true
+                                    }
+                                ],
+                                "statusCode": "HK",
+                                "price": {
+                                    "unitPrices": null,
+                                    "totalPrices": [
+                                        {
+                                            "base": 65,
+                                            "total": 65,
+                                            "taxes": null,
+                                            "totalTaxes": 0,
+                                            "totalRefundableTaxes": null,
+                                            "fees": null,
+                                            "totalFees": null,
+                                            "totalSurcharges": 0,
+                                            "surcharges": null,
+                                            "discount": null,
+                                            "currencyCode": null
+                                        }
+                                    ]
+                                }
+                            }
+                        ],
+                        "services": null
+                    }
+                ]
+            },
+            "warnings": [
+                {
+                    "code": "41713",
+                    "message": "Ticket reconciliation needed",
+                    "title": "TICKET RECONCILIATION NEEDED"
+                }
+            ]
+        }
+    }
+}

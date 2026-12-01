@@ -1,0 +1,9 @@
+node_modules/
+.next/
+coverage/
+graphify-out/
+.graphify-venv/
+package/
+public/
+*.txt
+*.json

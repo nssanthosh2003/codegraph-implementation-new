@@ -1,0 +1,1 @@
+export { FlightFarecard } from './FlightFarecard';

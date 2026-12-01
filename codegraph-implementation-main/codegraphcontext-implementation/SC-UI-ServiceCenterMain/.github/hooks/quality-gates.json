@@ -1,0 +1,31 @@
+{
+  "hooks": {
+    "PostCodeGeneration": [
+      {
+        "type": "command",
+        "command": "./.github/hooks/scripts/check-typescript.sh",
+        "timeout": 60,
+        "onFailure": {
+          "action": "attemptAutoFix",
+          "maxAttempts": 2,
+          "onStillFail": {
+            "action": "warn",
+            "message": "🚫 TypeScript errors remain after auto-correction. Please review and fix manually."
+          }
+        }
+      }
+    ],
+    "PreToolUse": [
+      {
+        "type": "command",
+        "command": "./.github/hooks/scripts/validate-file-size.sh",
+        "timeout": 10,
+        "tools": ["create_file", "replace_string_in_file"],
+        "onFailure": {
+          "action": "warn",
+          "message": "⚠️ File size validation check. Ensure files stay under 300 lines."
+        }
+      }
+    ]
+  }
+}

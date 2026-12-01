@@ -1,0 +1,536 @@
+{
+  "data": {
+    "RetriveOrderRefundEligiblities": {
+      "type": "Nevio",
+      "data": {
+        "orderId": "7QKLLB",
+        "refundStatus": "refundable",
+        "totalRefund": {
+          "totalRefundAmounts": {
+            "total": {
+              "value": 591.29,
+              "currencyCode": "EUR"
+            }
+          },
+          "totalPaidAmount": {
+            "total": {
+              "value": 591.29,
+              "currencyCode": "EUR"
+            }
+          },
+          "totalUsedAmount": {
+            "total": {
+              "value": 0,
+              "currencyCode": "EUR"
+            }
+          },
+          "totalPenalty": {
+            "total": {
+              "currencyCode": "EUR",
+              "value": 0
+            }
+          }
+        },
+        "travelers": [
+          {
+            "travelerId": "PT1",
+            "totalRefund": {
+              "totalRefundAmounts": {
+                "total": {
+                  "value": 157.57,
+                  "currencyCode": "EUR"
+                }
+              },
+              "totalPaidAmount": {
+                "total": {
+                  "value": 157.57,
+                  "currencyCode": "EUR"
+                }
+              },
+              "totalUsedAmount": {
+                "total": {
+                  "value": 0,
+                  "currencyCode": "EUR"
+                }
+              },
+              "totalPenalty": {
+                "total": {
+                  "currencyCode": "EUR",
+                  "value": 0
+                }
+              }
+            },
+            "travelDocuments": [
+              {
+                "travelDocumentId": "1052550176118",
+                "documentType": "eticket",
+                "status": "refundable",
+                "seatIds": [],
+                "serviceIds": [],
+                "refundAmounts": {
+                  "base": {
+                    "value": 131,
+                    "currencyCode": "EUR"
+                  },
+                  "taxes": [
+                    {
+                      "value": 26.57,
+                      "currencyCode": "EUR",
+                      "code": "UB",
+                      "category": "REFUNDABLE"
+                    },
+                    {
+                      "value": 26.57,
+                      "currencyCode": "EUR",
+                      "code": "UB",
+                      "category": "REFUNDABLE"
+                    },
+                    {
+                      "value": 26.57,
+                      "currencyCode": "EUR",
+                      "code": "UB",
+                      "category": "REFUNDABLE"
+                    }
+                  ],
+                  "totalTaxes": {
+                    "value": 26.57,
+                    "currencyCode": "EUR"
+                  },
+                  "total": {
+                    "value": 157.57,
+                    "currencyCode": "EUR"
+                  }
+                },
+                "paidAmount": {
+                  "base": {
+                    "value": 131,
+                    "currencyCode": "EUR"
+                  },
+                  "taxes": [
+                    {
+                      "value": 26.57,
+                      "currencyCode": "EUR",
+                      "code": "UB",
+                      "category": "REFUNDABLE"
+                    },
+                    {
+                      "value": 26.57,
+                      "currencyCode": "EUR",
+                      "code": "UB",
+                      "category": "REFUNDABLE"
+                    },
+                    {
+                      "value": 26.57,
+                      "currencyCode": "EUR",
+                      "code": "UB",
+                      "category": "REFUNDABLE"
+                    }
+                  ],
+                  "totalRefundableTax": {
+                    "value": 26.57,
+                    "currencyCode": "EUR"
+                  },
+                  "total": {
+                    "value": 157.57,
+                    "currencyCode": "EUR"
+                  }
+                },
+                "usedAmount": {
+                  "base": {
+                    "value": 0,
+                    "currencyCode": "EUR"
+                  },
+                  "taxes": [],
+                  "totalRefundableTax": null,
+                  "total": {
+                    "value": 0,
+                    "currencyCode": "EUR"
+                  }
+                },
+                "penalty": {
+                  "value": 0,
+                  "currencyCode": "EUR"
+                },
+                "refundMethodOptions": [
+                  {
+                    "id": "1052550176118-DEFAULT",
+                    "paymentDetails": [
+                      {
+                        "paymentMethod": {
+                          "paymentType": "PaymentCard",
+                          "vendorCode": "CA",
+                          "cardNumber": "XXXXXXXXXXXX1096",
+                          "expiryDate": "0128"
+                        },
+                        "amount": {
+                          "value": 157.57,
+                          "currencyCode": "EUR"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "travelDocumentId": "1052550176118",
+                "documentType": "eticket",
+                "status": "Non-Refundable",
+                "seatIds": [],
+                "serviceIds": [],
+                "refundAmounts": {
+                  "base": {
+                    "value": 131,
+                    "currencyCode": "EUR"
+                  },
+                  "taxes": [
+                    {
+                      "value": 26.57,
+                      "currencyCode": "EUR",
+                      "code": "UB",
+                      "category": "REFUNDABLE"
+                    }
+                  ],
+                  "totalTaxes": {
+                    "value": 26.57,
+                    "currencyCode": "EUR"
+                  },
+                  "total": {
+                    "value": 157.57,
+                    "currencyCode": "EUR"
+                  }
+                },
+                "paidAmount": {
+                  "base": {
+                    "value": 131,
+                    "currencyCode": "EUR"
+                  },
+                  "taxes": [
+                    {
+                      "value": 26.57,
+                      "currencyCode": "EUR",
+                      "code": "UB",
+                      "category": "REFUNDABLE"
+                    }
+                  ],
+                  "totalRefundableTax": {
+                    "value": 26.57,
+                    "currencyCode": "EUR"
+                  },
+                  "total": {
+                    "value": 157.57,
+                    "currencyCode": "EUR"
+                  }
+                },
+                "usedAmount": {
+                  "base": {
+                    "value": 0,
+                    "currencyCode": "EUR"
+                  },
+                  "taxes": [],
+                  "totalRefundableTax": null,
+                  "total": {
+                    "value": 0,
+                    "currencyCode": "EUR"
+                  }
+                },
+                "penalty": {
+                  "value": 0,
+                  "currencyCode": "EUR"
+                },
+                "refundMethodOptions": [
+                  {
+                    "id": "1052550176118-DEFAULT",
+                    "paymentDetails": [
+                      {
+                        "paymentMethod": {
+                          "paymentType": "PaymentCard",
+                          "vendorCode": "CA",
+                          "cardNumber": "XXXXXXXXXXXX1096",
+                          "expiryDate": "0128"
+                        },
+                        "amount": {
+                          "value": 157.57,
+                          "currencyCode": "EUR"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "travelerId": "PT3",
+            "totalRefund": {
+              "totalRefundAmounts": {
+                "total": {
+                  "value": 216.86,
+                  "currencyCode": "EUR"
+                }
+              },
+              "totalPaidAmount": {
+                "total": {
+                  "value": 216.86,
+                  "currencyCode": "EUR"
+                }
+              },
+              "totalUsedAmount": {
+                "total": {
+                  "value": 0,
+                  "currencyCode": "EUR"
+                }
+              },
+              "totalPenalty": {
+                "total": {
+                  "currencyCode": "EUR",
+                  "value": 0
+                }
+              }
+            },
+            "travelDocuments": [
+              {
+                "travelDocumentId": "1052550176116",
+                "documentType": "eticket",
+                "status": "refundable",
+                "seatIds": [],
+                "serviceIds": [],
+                "refundAmounts": {
+                  "base": {
+                    "value": 173,
+                    "currencyCode": "EUR"
+                  },
+                  "taxes": [
+                    {
+                      "value": 17.29,
+                      "currencyCode": "EUR",
+                      "code": "GB",
+                      "category": "REFUNDABLE"
+                    },
+                    {
+                      "value": 26.57,
+                      "currencyCode": "EUR",
+                      "code": "UB",
+                      "category": "REFUNDABLE"
+                    }
+                  ],
+                  "totalTaxes": {
+                    "value": 43.86,
+                    "currencyCode": "EUR"
+                  },
+                  "total": {
+                    "value": 216.86,
+                    "currencyCode": "EUR"
+                  }
+                },
+                "paidAmount": {
+                  "base": {
+                    "value": 173,
+                    "currencyCode": "EUR"
+                  },
+                  "taxes": [
+                    {
+                      "value": 17.29,
+                      "currencyCode": "EUR",
+                      "code": "GB",
+                      "category": "REFUNDABLE"
+                    },
+                    {
+                      "value": 26.57,
+                      "currencyCode": "EUR",
+                      "code": "UB",
+                      "category": "REFUNDABLE"
+                    }
+                  ],
+                  "totalRefundableTax": {
+                    "value": 43.86,
+                    "currencyCode": "EUR"
+                  },
+                  "total": {
+                    "value": 216.86,
+                    "currencyCode": "EUR"
+                  }
+                },
+                "usedAmount": {
+                  "base": {
+                    "value": 0,
+                    "currencyCode": "EUR"
+                  },
+                  "taxes": [],
+                  "totalRefundableTax": null,
+                  "total": {
+                    "value": 0,
+                    "currencyCode": "EUR"
+                  }
+                },
+                "penalty": {
+                  "value": 0,
+                  "currencyCode": "EUR"
+                },
+                "refundMethodOptions": [
+                  {
+                    "id": "1052550176116-DEFAULT",
+                    "paymentDetails": [
+                      {
+                        "paymentMethod": {
+                          "paymentType": "PaymentCard",
+                          "vendorCode": "CA",
+                          "cardNumber": "XXXXXXXXXXXX1096",
+                          "expiryDate": "0128"
+                        },
+                        "amount": {
+                          "value": 216.86,
+                          "currencyCode": "EUR"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "travelerId": "PT2",
+            "totalRefund": {
+              "totalRefundAmounts": {
+                "total": {
+                  "value": 216.86,
+                  "currencyCode": "EUR"
+                }
+              },
+              "totalPaidAmount": {
+                "total": {
+                  "value": 216.86,
+                  "currencyCode": "EUR"
+                }
+              },
+              "totalUsedAmount": {
+                "total": {
+                  "value": 0,
+                  "currencyCode": "EUR"
+                }
+              },
+              "totalPenalty": {
+                "total": {
+                  "currencyCode": "EUR",
+                  "value": 0
+                }
+              }
+            },
+            "travelDocuments": [
+              {
+                "travelDocumentId": "1052550176117",
+                "documentType": "eticket",
+                "status": "refundable",
+                "seatIds": [],
+                "serviceIds": [],
+                "refundAmounts": {
+                  "base": {
+                    "value": 173,
+                    "currencyCode": "EUR"
+                  },
+                  "taxes": [
+                    {
+                      "value": 17.29,
+                      "currencyCode": "EUR",
+                      "code": "GB",
+                      "category": "REFUNDABLE"
+                    },
+                    {
+                      "value": 26.57,
+                      "currencyCode": "EUR",
+                      "code": "UB",
+                      "category": "REFUNDABLE"
+                    }
+                  ],
+                  "totalTaxes": {
+                    "value": 43.86,
+                    "currencyCode": "EUR"
+                  },
+                  "total": {
+                    "value": 216.86,
+                    "currencyCode": "EUR"
+                  }
+                },
+                "paidAmount": {
+                  "base": {
+                    "value": 173,
+                    "currencyCode": "EUR"
+                  },
+                  "taxes": [
+                    {
+                      "value": 17.29,
+                      "currencyCode": "EUR",
+                      "code": "GB",
+                      "category": "REFUNDABLE"
+                    },
+                    {
+                      "value": 26.57,
+                      "currencyCode": "EUR",
+                      "code": "UB",
+                      "category": "REFUNDABLE"
+                    }
+                  ],
+                  "totalRefundableTax": {
+                    "value": 43.86,
+                    "currencyCode": "EUR"
+                  },
+                  "total": {
+                    "value": 216.86,
+                    "currencyCode": "EUR"
+                  }
+                },
+                "usedAmount": {
+                  "base": {
+                    "value": 0,
+                    "currencyCode": "EUR"
+                  },
+                  "taxes": [],
+                  "totalRefundableTax": null,
+                  "total": {
+                    "value": 0,
+                    "currencyCode": "EUR"
+                  }
+                },
+                "penalty": {
+                  "value": 0,
+                  "currencyCode": "EUR"
+                },
+                "refundMethodOptions": [
+                  {
+                    "id": "1052550176117-DEFAULT",
+                    "paymentDetails": [
+                      {
+                        "paymentMethod": {
+                          "paymentType": "PaymentCard",
+                          "vendorCode": "CA",
+                          "cardNumber": "XXXXXXXXXXXX1096",
+                          "expiryDate": "0128"
+                        },
+                        "amount": {
+                          "value": 216.86,
+                          "currencyCode": "EUR"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "refundProposalReferences": [
+          {
+            "refundProposalId": "1H2ZZZ_AOXXDV2ATGD4XIK9D1VFGEY2Q3R4"
+          }
+        ],
+        "nonEligibilityReasons": [],
+        "dictionaries": {
+          "currency": {
+            "name": "EURO",
+            "decimalPlaces": 2
+          }
+        }
+      }
+    }
+  }
+}

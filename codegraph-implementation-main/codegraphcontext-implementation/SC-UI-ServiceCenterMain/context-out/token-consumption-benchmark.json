@@ -1,0 +1,328 @@
+{
+  "metadata": {
+    "title": "Codegraph Token Consumption & Approach Benchmark",
+    "date": "2026-11-25",
+    "target_module": "Refund Module",
+    "total_files_tested": 10,
+    "total_source_characters": 36273,
+    "model_family": "Azure OpenAI (cl100k_base / GPT-4o / GPT-4 Turbo compatible)",
+    "description": "Comparative token consumption, node generation, and output evaluation across Direct Code, Graphify, and ts-morph approaches on 10 identical input files."
+  },
+  "overall_comparison": {
+    "direct_code": {
+      "approach_name": "Direct Code Implementation",
+      "files_processed": 10,
+      "prompt_tokens": 8470,
+      "completion_tokens": 3245,
+      "flow_prompt_tokens": 0,
+      "flow_completion_tokens": 0,
+      "total_tokens": 11715,
+      "graph_nodes_extracted": 0,
+      "graph_node_tokens": 0,
+      "flow_generation_supported": false,
+      "efficiency_rating": "Lowest raw tokens, zero architectural context"
+    },
+    "graphify": {
+      "approach_name": "Graphify AST + Dependency Graph (SC-UI-ServiceCenterMain)",
+      "files_processed": 10,
+      "prompt_tokens": 8470,
+      "completion_tokens": 3244,
+      "flow_prompt_tokens": 850,
+      "flow_completion_tokens": 825,
+      "total_tokens": 13389,
+      "graph_nodes_extracted": 52,
+      "graph_node_tokens": 5037,
+      "flow_generation_supported": true,
+      "efficiency_rating": "Most efficient: optimal token economy, clean architecture mapping, full flow support"
+    },
+    "ts_morph": {
+      "approach_name": "ts-morph Detailed AST Implementation",
+      "files_processed": 10,
+      "prompt_tokens": 8470,
+      "completion_tokens": 3749,
+      "flow_prompt_tokens": 780,
+      "flow_completion_tokens": 785,
+      "total_tokens": 13784,
+      "graph_nodes_extracted": 158,
+      "graph_node_tokens": 13589,
+      "flow_generation_supported": true,
+      "efficiency_rating": "Least efficient: +15.5% completion cost penalty, heavy AST node bloat (2.7x larger)"
+    },
+    "codegraphcontext": {
+      "approach_name": "CodeGraphContext (.github/context markdown augmentation)",
+      "files_processed": 10,
+      "prompt_tokens": 92885,
+      "context_overhead_tokens": 84550,
+      "completion_tokens": 3245,
+      "flow_prompt_tokens": 0,
+      "flow_completion_tokens": 0,
+      "total_tokens": 96130,
+      "graph_nodes_extracted": 0,
+      "graph_node_tokens": 0,
+      "flow_generation_supported": false,
+      "efficiency_rating": "High prompt overhead (+84,548 context tokens across 10 files) due to static .context.md injection"
+    }
+  },
+  "files_benchmark": [
+    {
+      "id": 1,
+      "file_path": "src/app/[locale]/Refund/component/passengerCard.tsx",
+      "file_size_chars": 560,
+      "prompt_tokens": 244,
+      "completion_tokens": {
+        "direct_code": 244,
+        "graphify": 267,
+        "ts_morph": 288
+      },
+      "total_file_tokens": {
+        "direct_code": 488,
+        "graphify": 511,
+        "ts_morph": 532
+      },
+      "graph_nodes": {
+        "graphify": 2,
+        "ts_morph": 2
+      },
+      "graph_tokens": {
+        "graphify": 191,
+        "ts_morph": 195
+      },
+      "context_overhead_tokens": 9450,
+      "prompt_tokens_with_context": 9694
+    },
+    {
+      "id": 2,
+      "file_path": "src/app/[locale]/Refund/component/AmountPopup.tsx",
+      "file_size_chars": 3214,
+      "prompt_tokens": 895,
+      "completion_tokens": {
+        "direct_code": 425,
+        "graphify": 392,
+        "ts_morph": 479
+      },
+      "total_file_tokens": {
+        "direct_code": 1320,
+        "graphify": 1287,
+        "ts_morph": 1374
+      },
+      "graph_nodes": {
+        "graphify": 4,
+        "ts_morph": 19
+      },
+      "graph_tokens": {
+        "graphify": 376,
+        "ts_morph": 1661
+      },
+      "context_overhead_tokens": 9450,
+      "prompt_tokens_with_context": 10345
+    },
+    {
+      "id": 3,
+      "file_path": "src/app/[locale]/Refund/component/RefundedDataTable.tsx",
+      "file_size_chars": 16570,
+      "prompt_tokens": 2916,
+      "completion_tokens": {
+        "direct_code": 377,
+        "graphify": 359,
+        "ts_morph": 477
+      },
+      "total_file_tokens": {
+        "direct_code": 3293,
+        "graphify": 3275,
+        "ts_morph": 3393
+      },
+      "graph_nodes": {
+        "graphify": 9,
+        "ts_morph": 66
+      },
+      "graph_tokens": {
+        "graphify": 887,
+        "ts_morph": 5917
+      },
+      "context_overhead_tokens": 9450,
+      "prompt_tokens_with_context": 12366
+    },
+    {
+      "id": 4,
+      "file_path": "src/app/[locale]/Refund/component/collabsiblecard.tsx",
+      "file_size_chars": 2590,
+      "prompt_tokens": 682,
+      "completion_tokens": {
+        "direct_code": 511,
+        "graphify": 462,
+        "ts_morph": 504
+      },
+      "total_file_tokens": {
+        "direct_code": 1193,
+        "graphify": 1144,
+        "ts_morph": 1186
+      },
+      "graph_nodes": {
+        "graphify": 2,
+        "ts_morph": 8
+      },
+      "graph_tokens": {
+        "graphify": 205,
+        "ts_morph": 700
+      },
+      "context_overhead_tokens": 9450,
+      "prompt_tokens_with_context": 10132
+    },
+    {
+      "id": 5,
+      "file_path": "src/app/[locale]/Refund/page.tsx",
+      "file_size_chars": 134,
+      "prompt_tokens": 144,
+      "completion_tokens": {
+        "direct_code": 159,
+        "graphify": 165,
+        "ts_morph": 214
+      },
+      "total_file_tokens": {
+        "direct_code": 303,
+        "graphify": 309,
+        "ts_morph": 358
+      },
+      "graph_nodes": {
+        "graphify": 2,
+        "ts_morph": 2
+      },
+      "graph_tokens": {
+        "graphify": 173,
+        "ts_morph": 179
+      },
+      "context_overhead_tokens": 10251,
+      "prompt_tokens_with_context": 10395
+    },
+    {
+      "id": 6,
+      "file_path": "src/app/[locale]/(primebooking)/page.tsx",
+      "file_size_chars": 8165,
+      "prompt_tokens": 1826,
+      "completion_tokens": {
+        "direct_code": 396,
+        "graphify": 389,
+        "ts_morph": 480
+      },
+      "total_file_tokens": {
+        "direct_code": 2222,
+        "graphify": 2215,
+        "ts_morph": 2306
+      },
+      "graph_nodes": {
+        "graphify": 2,
+        "ts_morph": 38
+      },
+      "graph_tokens": {
+        "graphify": 175,
+        "ts_morph": 3230
+      },
+      "context_overhead_tokens": 10251,
+      "prompt_tokens_with_context": 12077
+    },
+    {
+      "id": 7,
+      "file_path": "src/app/[locale]/Refund/constantvalues.ts",
+      "file_size_chars": 120,
+      "prompt_tokens": 151,
+      "completion_tokens": {
+        "direct_code": 171,
+        "graphify": 168,
+        "ts_morph": 177
+      },
+      "total_file_tokens": {
+        "direct_code": 322,
+        "graphify": 319,
+        "ts_morph": 328
+      },
+      "graph_nodes": {
+        "graphify": 2,
+        "ts_morph": 1
+      },
+      "graph_tokens": {
+        "graphify": 178,
+        "ts_morph": 99
+      },
+      "context_overhead_tokens": 6562,
+      "prompt_tokens_with_context": 6713
+    },
+    {
+      "id": 8,
+      "file_path": "src/app/[locale]/Refund/types/cancelAndRefund.type.ts",
+      "file_size_chars": 1680,
+      "prompt_tokens": 508,
+      "completion_tokens": {
+        "direct_code": 304,
+        "graphify": 316,
+        "ts_morph": 341
+      },
+      "total_file_tokens": {
+        "direct_code": 812,
+        "graphify": 824,
+        "ts_morph": 849
+      },
+      "graph_nodes": {
+        "graphify": 17,
+        "ts_morph": 1
+      },
+      "graph_tokens": {
+        "graphify": 1711,
+        "ts_morph": 113
+      },
+      "context_overhead_tokens": 6562,
+      "prompt_tokens_with_context": 7070
+    },
+    {
+      "id": 9,
+      "file_path": "src/app/[locale]/Refund/utils/refundMapper.ts",
+      "file_size_chars": 2449,
+      "prompt_tokens": 681,
+      "completion_tokens": {
+        "direct_code": 294,
+        "graphify": 366,
+        "ts_morph": 401
+      },
+      "total_file_tokens": {
+        "direct_code": 975,
+        "graphify": 1047,
+        "ts_morph": 1082
+      },
+      "graph_nodes": {
+        "graphify": 5,
+        "ts_morph": 16
+      },
+      "graph_tokens": {
+        "graphify": 470,
+        "ts_morph": 1391
+      },
+      "context_overhead_tokens": 6562,
+      "prompt_tokens_with_context": 7243
+    },
+    {
+      "id": 10,
+      "file_path": "src/app/[locale]/Refund/types/refund.type.ts",
+      "file_size_chars": 791,
+      "prompt_tokens": 288,
+      "completion_tokens": {
+        "direct_code": 364,
+        "graphify": 360,
+        "ts_morph": 388
+      },
+      "total_file_tokens": {
+        "direct_code": 652,
+        "graphify": 648,
+        "ts_morph": 676
+      },
+      "graph_nodes": {
+        "graphify": 7,
+        "ts_morph": 1
+      },
+      "graph_tokens": {
+        "graphify": 671,
+        "ts_morph": 104
+      },
+      "context_overhead_tokens": 6562,
+      "prompt_tokens_with_context": 6850
+    }
+  ]
+}

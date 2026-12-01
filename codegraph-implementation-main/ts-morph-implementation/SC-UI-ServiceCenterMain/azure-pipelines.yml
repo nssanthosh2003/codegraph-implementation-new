@@ -1,0 +1,315 @@
+name: SC-UI-ServiceCenterMain Deployment
+ 
+trigger:
+  branches:
+    include:
+      - dropTwo-development
+ 
+pool:
+  vmImage: ubuntu-latest
+ 
+variables:
+  AZURE_WEBAPP_DEV: 'app-aai-dev-wapp-neu-01'
+  AZURE_WEBAPP_DEMO: 'app-aai-demo-wapp-neu-02'
+  AZURE_WEBAPP_TRAIN: 'app-aai-trn-wapp-neu-01'
+  AZURE_WEBAPP_SEC: 'app-aai-sc-wapp-neu-01'
+  AZURE_WEBAPP_UAT: 'app-aai-uat-wapp-neu-01'
+  AZURE_WEBAPP_STG: 'app-aai-stg-wapp-neu-01'
+  AZURE_WEBAPP_1A-TEST: 'app-aai-1a-test-wapp-neu-01'
+  AZURE_WEBAPP_TEST: 'app-aai-test-wapp-neu-01'
+  AZURE_WEBAPP_PERF: 'app-aai-perf-wapp-neu-01'
+  NODE_VERSION: '22.x'
+  BUILD_DIR: 'build/standalone'
+ 
+stages:
+ 
+# ✅ BUILD STAGE
+- stage: Build
+  displayName: Build Stage
+  jobs:
+  - job: BuildJob
+    steps:
+    - checkout: self
+ 
+    # ✅ Node setup
+    - task: NodeTool@0
+      inputs:
+        versionSpec: $(NODE_VERSION)
+ 
+    # ✅  NPM Authenticate
+    - task: npmAuthenticate@0
+      inputs: 
+        workingFile: .npmrc
+ 
+    # ✅ Install dependencies
+    - script: npm install
+      displayName: Install dependencies
+ 
+    # ✅ Build
+    - script: npm run build
+      displayName: Build project
+ 
+    # # ✅ SONAR PREPARE
+    # - task: SonarQubePrepare@8
+    #   inputs:
+    #     SonarQube: 'TCS_SonarQube'
+    #     scannerMode: 'CLI'
+    #     configMode: 'manual'
+    #     cliProjectKey: 'TCSAgentAssist_SC-UI-ServiceCenterMain_AZ6CAgx7CqssIIzJb1cj'
+    #     cliProjectName: 'SC-UI-ServiceCenterMain'
+    #     cliSources: 'src'
+    #     extraProperties: |
+    #       sonar.sources=src
+    #       sonar.typescript.tsconfigPath=tsconfig.sonar.json
+ 
+    # # ✅ SONAR ANALYZE
+    # - task: SonarQubeAnalyze@8
+    #   inputs:
+    #     jdkversion: 'JAVA_HOME_17_X64'
+ 
+    # # ✅ SONAR PUBLISH
+    # - task: SonarQubePublish@8
+    #   inputs:
+    #     pollingTimeoutSec: '300'
+ 
+    # ✅ Prepare standalone build
+    - script: |
+        mkdir -p build/standalone
+        cp -r .next/standalone/* build/standalone/
+        cp -r .next build/standalone/.next/
+        cp -r public build/standalone/
+      displayName: Prepare standalone build
+ 
+    # ✅ ZIP package
+    - script: |
+        cd build/standalone
+        zip -r $(Build.ArtifactStagingDirectory)/SC-UI-ServiceCenterMain.zip .
+        cd -
+      displayName: Create deployment package
+ 
+    # ✅ Publish artifact
+    - task: PublishBuildArtifacts@1
+      inputs:
+        PathtoPublish: '$(Build.ArtifactStagingDirectory)/SC-UI-ServiceCenterMain.zip'
+        ArtifactName: app-artifact
+        publishLocation: Container
+ 
+# ✅ DEPLOY DEV
+- stage: Dev
+  displayName: Deploy to Dev
+  dependsOn: Build
+  jobs:
+  - deployment: DevDeploy
+    environment: 'Dev'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - download: current
+            artifact: app-artifact
+ 
+          - task: AzureRmWebAppDeployment@5
+            inputs:
+              ConnectionType: AzureRM
+              azureSubscription: 'Tcs-AgentAssist'
+              appType: webAppLinux
+              WebAppName: $(AZURE_WEBAPP_DEV)
+              packageForLinux: '$(Pipeline.Workspace)/app-artifact/SC-UI-ServiceCenterMain.zip'
+              RuntimeStack: 'NODE|22-lts'
+              DeploymentTypeLinux: oneDeploy
+ 
+# ✅ DEPLOY TEST
+- stage: Test
+  displayName: Deploy to Test
+  dependsOn: Build
+  jobs:
+  - deployment: TestDeploy
+    environment: 'Test'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - download: current
+            artifact: app-artifact
+ 
+          - task: AzureRmWebAppDeployment@5
+            inputs:
+              ConnectionType: AzureRM
+              azureSubscription: 'Tcs-AgentAssist'
+              appType: webAppLinux
+              WebAppName: $(AZURE_WEBAPP_TEST)
+              packageForLinux: '$(Pipeline.Workspace)/app-artifact/SC-UI-ServiceCenterMain.zip'
+              RuntimeStack: 'NODE|22-lts'
+              DeploymentTypeLinux: oneDeploy
+ 
+# ✅ DEPLOY DEMO
+- stage: Demo
+  displayName: Deploy to Demo
+  dependsOn: Build
+  jobs:
+  - deployment: DemoDeploy
+    environment: 'Demo'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - download: current
+            artifact: app-artifact
+ 
+          - task: AzureRmWebAppDeployment@5
+            inputs:
+              ConnectionType: AzureRM
+              azureSubscription: 'Tcs-AgentAssist'
+              appType: webAppLinux
+              WebAppName: $(AZURE_WEBAPP_DEMO)
+              packageForLinux: '$(Pipeline.Workspace)/app-artifact/SC-UI-ServiceCenterMain.zip'
+              RuntimeStack: 'NODE|22-lts'
+              DeploymentTypeLinux: oneDeploy
+ 
+# ✅ DEPLOY TRAIN
+- stage: Train
+  displayName: Deploy to Train
+  dependsOn: Build
+  jobs:
+  - deployment: TrainDeploy
+    environment: 'Train'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - download: current
+            artifact: app-artifact
+ 
+          - task: AzureRmWebAppDeployment@5
+            inputs:
+              ConnectionType: AzureRM
+              azureSubscription: 'Tcs-AgentAssist'
+              appType: webAppLinux
+              WebAppName: $(AZURE_WEBAPP_TRAIN)
+              packageForLinux: '$(Pipeline.Workspace)/app-artifact/SC-UI-ServiceCenterMain.zip'
+              RuntimeStack: 'NODE|22-lts'
+              DeploymentTypeLinux: oneDeploy
+ 
+ 
+# ✅ DEPLOY SEC
+- stage: Sec
+  displayName: Deploy to Sec
+  dependsOn: Build
+  jobs:
+  - deployment: SecDeploy
+    environment: 'Sec'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - download: current
+            artifact: app-artifact
+ 
+          - task: AzureRmWebAppDeployment@5
+            inputs:
+              ConnectionType: AzureRM
+              azureSubscription: 'Tcs-AgentAssist'
+              appType: webAppLinux
+              WebAppName: $(AZURE_WEBAPP_SEC)
+              packageForLinux: '$(Pipeline.Workspace)/app-artifact/SC-UI-ServiceCenterMain.zip'
+              RuntimeStack: 'NODE|22-lts'
+              DeploymentTypeLinux: oneDeploy
+ 
+ 
+# ✅ DEPLOY UAT
+- stage: Uat
+  displayName: Deploy to Uat
+  dependsOn: Build
+  jobs:
+  - deployment: UatDeploy
+    environment: 'Uat'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - download: current
+            artifact: app-artifact
+ 
+          - task: AzureRmWebAppDeployment@5
+            inputs:
+              ConnectionType: AzureRM
+              azureSubscription: 'Tcs-AgentAssist'
+              appType: webAppLinux
+              WebAppName: $(AZURE_WEBAPP_UAT)
+              packageForLinux: '$(Pipeline.Workspace)/app-artifact/SC-UI-ServiceCenterMain.zip'
+              RuntimeStack: 'NODE|22-lts'
+              DeploymentTypeLinux: oneDeploy
+
+# ✅ DEPLOY PERF
+- stage: Perf
+  displayName: Deploy to Perf
+  dependsOn: Build
+  jobs:
+  - deployment: Perf_Deploy
+    environment: 'Perf'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - download: current
+            artifact: app-artifact
+ 
+          - task: AzureRmWebAppDeployment@5
+            inputs:
+              ConnectionType: AzureRM
+              azureSubscription: 'Tcs-AgentAssist'
+              appType: webAppLinux
+              WebAppName: $(AZURE_WEBAPP_PERF)
+              packageForLinux: '$(Pipeline.Workspace)/app-artifact/SC-UI-ServiceCenterMain.zip'
+              RuntimeStack: 'NODE|22-lts'
+              DeploymentTypeLinux: oneDeploy
+ 
+# ✅ DEPLOY STAGE
+- stage: Stg
+  displayName: Deploy to Stg
+  dependsOn: Build
+  jobs:
+  - deployment: StgDeploy
+    environment: 'Stg'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - download: current
+            artifact: app-artifact
+ 
+          - task: AzureRmWebAppDeployment@5
+            inputs:
+              ConnectionType: AzureRM
+              azureSubscription: 'Tcs-AgentAssist'
+              appType: webAppLinux
+              WebAppName: $(AZURE_WEBAPP_STG)
+              packageForLinux: '$(Pipeline.Workspace)/app-artifact/SC-UI-ServiceCenterMain.zip'
+              RuntimeStack: 'NODE|22-lts'
+              DeploymentTypeLinux: oneDeploy
+ 
+# ✅ DEPLOY 1A-TEST
+- stage: test_1a
+  displayName: Deploy to test_1a
+  dependsOn: Build
+  jobs:
+  - deployment: test_1a_Deploy
+    environment: 'test_1a'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - download: current
+            artifact: app-artifact
+ 
+          - task: AzureRmWebAppDeployment@5
+            inputs:
+              ConnectionType: AzureRM
+              azureSubscription: 'Tcs-AgentAssist'
+              appType: webAppLinux
+              WebAppName: $(AZURE_WEBAPP_1A-TEST)
+              packageForLinux: '$(Pipeline.Workspace)/app-artifact/SC-UI-ServiceCenterMain.zip'
+              RuntimeStack: 'NODE|22-lts'
+              DeploymentTypeLinux: oneDeploy
+
+

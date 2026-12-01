@@ -1,0 +1,27 @@
+name: SC-UI-Deployment
+on:
+  workflow_dispatch:
+
+permissions:   
+  contents:  write
+  id-token:  write
+jobs:
+  Deploy-to-Dev:
+    uses: ./.github/workflows/Resusable-CICD.yml
+    with:
+      environment: Dev
+      branch: dev-staging
+      app-service-name: ServiceCenter-UI
+      artifact-name: Dev-Artifact
+    secrets:
+      Client-id: ${{ secrets.AZURE_CLIENT_ID }}
+  Deploy-to-Test:
+    uses: ./.github/workflows/Resusable-CICD.yml
+    with:
+      environment: Test
+      branch: main
+      app-service-name: app-test-finnair-fra-frontend
+      artifact-name: Test-Artifact
+    secrets:
+      Client-id: ${{ secrets.CLIENT_ID }}
+

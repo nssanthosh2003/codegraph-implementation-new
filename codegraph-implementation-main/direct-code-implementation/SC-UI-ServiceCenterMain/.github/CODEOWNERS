@@ -1,0 +1,6 @@
+# CODEOWNERS file for SC-UI-ServiceCenterMain
+# This file defines code owners for the entire repository
+# Code owners will be automatically requested for review when pull requests are created
+
+# Global owners for all files in the repository
+* @Azhagesan-Y @03KUMARAN @abhilash-krishna @Beaulah10 @ESavitha @vijay-v-15 @Yedukrishnan-M-S @bavithra-ramamoorthy @Barathrs60

@@ -1,0 +1,293 @@
+/**
+ * Audit Trail Events for Billing & Usage Tracking
+ * 
+ * HYBRID ARCHITECTURE:
+ * - Server-side: API routes track via trackApiEvent() (see /api/audit/serverAudit.ts)
+ * - Client-side: AuditTrailProvider uses observers (data-track-view, data-track-click)
+ * 
+ * All data stored in Azure App Insights — no database required.
+ */
+
+// ═══════════════════════════════════════════════
+// SERVER-SIDE EVENTS (tracked in API route handlers)
+// ═══════════════════════════════════════════════
+export const SERVER_EVENTS = {
+  // Booking Flow APIs
+  API_FLIGHT_SEARCH: 'API_FLIGHT_SEARCH',
+  API_GRAPHQL_QUERY: 'API_GRAPHQL_QUERY',
+  API_CREATE_CART: 'API_CREATE_CART',
+  API_PASSENGERS_SAVED: 'API_PASSENGERS_SAVED',
+  API_SERVICES_CATALOG: 'API_SERVICES_CATALOG',
+  API_SEATMAP_RETRIEVED: 'API_SEATMAP_RETRIEVED',
+  API_SEAT_ADDED: 'API_SEAT_ADDED',
+  API_SERVICE_ADDED: 'API_SERVICE_ADDED',
+  API_SEAT_AND_SERVICES_ADDED: 'API_SEAT_AND_SERVICES_ADDED',
+  API_SERVICE_DELETED: 'API_SERVICE_DELETED',
+  API_SEAT_DELETED: 'API_SEAT_DELETED',
+  API_SEAT_UPDATED: 'API_SEAT_UPDATED',
+  API_CHECKOUT_INITIATED: 'API_CHECKOUT_INITIATED',
+  API_ORDER_CONFIRMED: 'API_ORDER_CONFIRMED',
+  API_ORDER_RETRIEVED: 'API_ORDER_RETRIEVED',
+  API_CART_RETRIEVED: 'API_CART_RETRIEVED',
+  API_PAYMENT_PROCESSED: 'API_PAYMENT_PROCESSED',
+
+  // Config & Admin APIs
+  API_APPCONFIG_FETCHED: 'API_APPCONFIG_FETCHED',
+  API_APPEARANCE_FETCHED: 'API_APPEARANCE_FETCHED',
+  API_SEARCHPANEL_FETCHED: 'API_SEARCHPANEL_FETCHED',
+  API_RBAC_FETCHED: 'API_RBAC_FETCHED',
+  API_TOKEN_GENERATED: 'API_TOKEN_GENERATED',
+  API_LOGO_UPLOADED: 'API_LOGO_UPLOADED',
+
+  // CRM APIs
+  API_CRM_CUSTOMER_INFO: 'API_CRM_CUSTOMER_INFO',
+  API_CRM_BOOKING_RECORDS: 'API_CRM_BOOKING_RECORDS',
+  API_CRM_INGEST: 'API_CRM_INGEST',
+  API_CRM_RETRIEVE: 'API_CRM_RETRIEVE',
+  API_CRM_RETRIEVE_LOGIN: 'API_CRM_RETRIEVE_LOGIN',
+
+  //Manage Order APIs
+  API_MANAGE_ORDER_RETRIEVE: 'API_MANAGE_ORDER_RETRIEVE',
+  API_MANAGE_ORDER_SEAT_ADDED: 'API_MANAGE_ORDER_SEAT_ADDED',
+  API_MANAGE_ORDER_SERVICE_ADDED: 'API_MANAGE_ORDER_SERVICE_ADDED',
+  API_MANAGE_ORDER_SEAT_AND_SERVICES_ADDED: 'API_MANAGE_ORDER_SEAT_AND_SERVICES_ADDED',
+  API_MANAGE_ORDER_SERVICE_DELETED: 'API_MANAGE_ORDER_SERVICE_DELETED',
+  API_MANAGE_ORDER_SEAT_DELETED: 'API_MANAGE_ORDER_SEAT_DELETED',
+  API_MANAGE_ORDER_SEAT_UPDATED: 'API_MANAGE_ORDER_SEAT_UPDATED',
+  
+} as const
+
+// ═══════════════════════════════════════════════
+// CLIENT-SIDE EVENTS (tracked via AuditTrailProvider observers)
+// ═══════════════════════════════════════════════
+export const CLIENT_EVENTS = {
+  // Session
+  USER_LOGIN: 'USER_LOGIN',
+
+  // Section Visibility (auto-tracked via data-track-view attribute)
+  UI_VIEW_FLIGHT_SEARCH: 'UI_VIEW_FLIGHT_SEARCH',
+  UI_VIEW_FLIGHT_RESULTS: 'UI_VIEW_FLIGHT_RESULTS',
+  UI_VIEW_GUEST_DETAILS: 'UI_VIEW_GUEST_DETAILS',
+  UI_VIEW_SEAT_AND_SERVICES: 'UI_VIEW_SEAT_AND_SERVICES',
+  UI_VIEW_PAYMENT_NOTIFICATION: 'UI_VIEW_PAYMENT_NOTIFICATION',
+  UI_VIEW_ORDER_CONFIRMATION: 'UI_VIEW_ORDER_CONFIRMATION',
+  UI_VIEW_ADMIN_PANEL: 'UI_VIEW_ADMIN_PANEL',
+  UI_VIEW_MANAGE_ORDER: 'UI_VIEW_MANAGE_ORDER',
+  UI_VIEW_MANAGE_ORDER_RESULT: 'UI_VIEW_MANAGE_ORDER_RESULT',
+
+  // Click Actions (auto-tracked via data-track-click attribute)
+  UI_CLICK_TOPAY_REDIRECT: 'UI_CLICK_TOPAY_REDIRECT',
+  UI_CLICK_NEW_SEARCH: 'UI_CLICK_NEW_SEARCH',
+  UI_CLICK_MODIFY_SEARCH: 'UI_CLICK_MODIFY_SEARCH',
+} as const
+
+// ═══════════════════════════════════════════════
+// TRACK EVENTS INTENT 
+// ═══════════════════════════════════════════════
+
+export enum EVENT_INTENT {
+  ADMIN = 'ADMIN',
+  ADMIN_APPCONFIG = 'ADMIN_APPCONFIG',
+  PRIME_BOOKING = 'PRIME_BOOKING',
+  MANAGE_ORDER = 'MANAGE_ORDER',
+  CRM_RECORDS = 'CRM_RECORDS',
+  UPLOAD_LOGO = 'UPLOAD_LOGO',
+  RBAC_FETCH = 'RBAC_FETCH'
+}
+
+// ═══════════════════════════════════════════════
+// LEGACY - kept for backward compatibility with /api/audit/track
+// ═══════════════════════════════════════════════
+export enum AuditEventType {
+  USER_LOGIN = 'USER_LOGIN',
+  USER_LOGOUT = 'USER_LOGOUT',
+  USER_SESSION_TIMEOUT = 'USER_SESSION_TIMEOUT',
+  BOOKING_INITIATED = 'BOOKING_INITIATED',
+  FLIGHT_SEARCH = 'FLIGHT_SEARCH',
+  FLIGHT_SELECTED = 'FLIGHT_SELECTED',
+  PASSENGER_ADDED = 'PASSENGER_ADDED',
+  SEAT_SELECTED = 'SEAT_SELECTED',
+  SERVICE_ADDED = 'SERVICE_ADDED',
+  SERVICE_REMOVED = 'SERVICE_REMOVED',
+  BOOKING_COMPLETED = 'BOOKING_COMPLETED',
+  PAYMENT_INITIATED = 'PAYMENT_INITIATED',
+  ADMIN_PANEL_ACCESSED = 'ADMIN_PANEL_ACCESSED',
+  CONFIG_UPDATED = 'CONFIG_UPDATED',
+  API_CALL = 'API_CALL',
+  ERROR_OCCURRED = 'ERROR_OCCURRED',
+
+  // Section Visibility (auto-tracked via data-track-view attribute)
+  UI_VIEW_FLIGHT_SEARCH = 'UI_VIEW_FLIGHT_SEARCH',
+  UI_VIEW_FLIGHT_RESULTS = 'UI_VIEW_FLIGHT_RESULTS',
+  UI_VIEW_GUEST_DETAILS = 'UI_VIEW_GUEST_DETAILS',
+  UI_VIEW_SEAT_AND_SERVICES = 'UI_VIEW_SEAT_AND_SERVICES',
+  UI_VIEW_PAYMENT_NOTIFICATION = 'UI_VIEW_PAYMENT_NOTIFICATION',
+  UI_VIEW_ORDER_CONFIRMATION = 'UI_VIEW_ORDER_CONFIRMATION',
+  UI_VIEW_ADMIN_PANEL = 'UI_VIEW_ADMIN_PANEL',
+  UI_VIEW_MANAGE_ORDER = 'UI_VIEW_MANAGE_ORDER',
+  UI_VIEW_MANAGE_ORDER_RESULT = 'UI_VIEW_MANAGE_ORDER_RESULT',
+
+  // Click Actions (auto-tracked via data-track-click attribute)
+  UI_CLICK_TOPAY_REDIRECT = 'UI_CLICK_TOPAY_REDIRECT',
+  UI_CLICK_NEW_SEARCH = 'UI_CLICK_NEW_SEARCH',
+  UI_CLICK_MODIFY_SEARCH = 'UI_CLICK_MODIFY_SEARCH',
+
+  // Booking Flow APIs
+  API_FLIGHT_SEARCH = 'API_FLIGHT_SEARCH',
+  API_GRAPHQL_QUERY = 'API_GRAPHQL_QUERY',
+  API_CREATE_CART = 'API_CREATE_CART',
+  API_PASSENGERS_SAVED = 'API_PASSENGERS_SAVED',
+  API_SERVICES_CATALOG = 'API_SERVICES_CATALOG',
+  API_SEATMAP_RETRIEVED = 'API_SEATMAP_RETRIEVED',
+  API_SEAT_ADDED = 'API_SEAT_ADDED',
+  API_SERVICE_ADDED = 'API_SERVICE_ADDED',
+  API_SEAT_AND_SERVICES_ADDED = 'API_SEAT_AND_SERVICES_ADDED',
+  API_SERVICE_DELETED = 'API_SERVICE_DELETED',
+  API_SEAT_DELETED = 'API_SEAT_DELETED',
+  API_SEAT_UPDATED = 'API_SEAT_UPDATED',
+  API_CHECKOUT_INITIATED = 'API_CHECKOUT_INITIATED',
+  API_ORDER_CONFIRMED = 'API_ORDER_CONFIRMED',
+  API_ORDER_RETRIEVED = 'API_ORDER_RETRIEVED',
+  API_CART_RETRIEVED = 'API_CART_RETRIEVED',
+  API_PAYMENT_PROCESSED = 'API_PAYMENT_PROCESSED',
+  API_PAYMENT_LINK_CREATE = 'API_PAYMENT_LINK_CREATE',
+
+  // Config & Admin APIs
+  API_APPCONFIG_FETCHED = 'API_APPCONFIG_FETCHED',
+  API_APPEARANCE_FETCHED = 'API_APPEARANCE_FETCHED',
+  API_SEARCHPANEL_FETCHED = 'API_SEARCHPANEL_FETCHED',
+  API_RBAC_FETCHED = 'API_RBAC_FETCHED',
+  API_TOKEN_GENERATED = 'API_TOKEN_GENERATED',
+  API_LOGO_UPLOADED = 'API_LOGO_UPLOADED',
+  API_APPCONFIG_UPDATE_FEATURE_MAPPING = 'API_APPCONFIG_UPDATE_FEATURE_MAPPING',
+
+  // CRM APIs
+  API_CRM_CUSTOMER_INFO = 'API_CRM_CUSTOMER_INFO',
+  API_CRM_BOOKING_RECORDS = 'API_CRM_BOOKING_RECORDS',
+  API_CRM_INGEST = 'API_CRM_INGEST',
+  API_CRM_RETRIEVE = 'API_CRM_RETRIEVE',
+  API_CRM_RETRIEVE_LOGIN = 'API_CRM_RETRIEVE_LOGIN',
+
+  //Manage Order APIs
+  API_MANAGE_ORDER_RETRIEVE = 'API_MANAGE_ORDER_RETRIEVE',
+  API_MANAGE_ORDER_SEAT_ADDED = 'API_MANAGE_ORDER_SEAT_ADDED',
+  API_MANAGE_ORDER_SERVICE_ADDED = 'API_MANAGE_ORDER_SERVICE_ADDED',
+  API_MANAGE_ORDER_SEAT_AND_SERVICES_ADDED = 'API_MANAGE_ORDER_SEAT_AND_SERVICES_ADDED',
+  API_MANAGE_ORDER_SERVICE_DELETED = 'API_MANAGE_ORDER_SERVICE_DELETED',
+  API_MANAGE_ORDER_SEAT_DELETED = 'API_MANAGE_ORDER_SEAT_DELETED',
+  API_MANAGE_ORDER_SEAT_UPDATED = 'API_MANAGE_ORDER_SEAT_UPDATED',
+  API_MANAGE_ORDER_REFUND_ELIGIBILITIES = 'API_MANAGE_ORDER_REFUND_ELIGIBILITIES',
+  API_MANAGE_ORDER_REFUND = 'API_MANAGE_ORDER_REFUND',
+  API_MANAGE_ORDER_SEATMAP_RETRIEVED = 'API_MANAGE_ORDER_SEATMAP_RETRIEVED',
+  API_MANAGE_ORDER_SERVICES_CATALOG = 'API_MANAGE_ORDER_SERVICES_CATALOG'
+
+}
+
+export interface AuditEventData {
+  eventType: string
+  userName: string
+  userEmail?: string
+  userId?: string
+  sessionId: string
+  timestamp: number
+  metadata?: Record<string, unknown>
+  duration?: number
+  success?: boolean
+  errorCode?: string
+}
+
+/**
+ * Billing Event Categories for KQL Grouping
+ */
+export const BILLING_EVENT_CATEGORIES = {
+  USER_ACTIVITY: ['USER_LOGIN'],
+  BOOKING_FLOW: [
+    'API_FLIGHT_SEARCH',
+    'API_CREATE_CART',
+    'API_PASSENGERS_SAVED',
+    'API_SEATMAP_RETRIEVED',
+    'API_SEAT_ADDED',
+    'API_SERVICE_ADDED',
+    'API_CHECKOUT_INITIATED',
+    'API_ORDER_CONFIRMED',
+  ],
+  UI_ENGAGEMENT: [
+    'UI_VIEW_FLIGHT_SEARCH',
+    'UI_VIEW_FLIGHT_RESULTS',
+    'UI_VIEW_GUEST_DETAILS',
+    'UI_VIEW_SEAT_AND_SERVICES',
+    'UI_VIEW_ORDER_CONFIRMATION',
+  ],
+  ADMIN_ACTIVITY: [
+    'UI_VIEW_ADMIN_PANEL',
+    'API_APPCONFIG_FETCHED',
+    'API_RBAC_FETCHED',
+  ],
+}
+
+/**
+ * Kusto Query Language (KQL) Templates for Azure App Insights
+ * Use these in Azure Portal > Application Insights > Logs (Analytics)
+ */
+export const KQL_QUERIES = {
+  /** Daily active users */
+  DAILY_ACTIVE_USERS: `
+customEvents
+| where name == "USER_LOGIN"
+| extend Date = format_datetime(timestamp, 'yyyy-MM-dd')
+| summarize UniqueUsers = dcount(tostring(customDimensions.userId)) by Date
+| order by Date desc
+`,
+
+  /** Per-user booking actions for billing */
+  USER_ACTION_BILLING: `
+customEvents
+| where name startswith "API_"
+| summarize 
+    Searches = countif(name == "API_FLIGHT_SEARCH"),
+    CartsCreated = countif(name == "API_CREATE_CART"),
+    OrdersConfirmed = countif(name == "API_ORDER_CONFIRMED"),
+    TotalApiCalls = count()
+    by tostring(customDimensions.userId)
+| order by OrdersConfirmed desc
+`,
+
+  /** API success/failure rates */
+  API_HEALTH: `
+customEvents
+| where name startswith "API_"
+| extend Success = tobool(customDimensions.success)
+| summarize 
+    Total = count(),
+    Succeeded = countif(Success == true),
+    Failed = countif(Success == false),
+    AvgDurationMs = avg(todouble(customMeasurements.durationMs))
+    by name
+| extend SuccessRate = round((Succeeded * 100.0) / Total, 1)
+| order by Failed desc
+`,
+
+  /** User journey through booking flow (section views) */
+  BOOKING_FUNNEL: `
+customEvents
+| where name startswith "UI_VIEW_"
+| summarize UserCount = dcount(tostring(customDimensions.userId)) by name
+| order by UserCount desc
+`,
+
+  /** Daily summary of all activity */
+  DAILY_SUMMARY: `
+customEvents
+| where timestamp > ago(7d)
+| extend Date = format_datetime(timestamp, 'yyyy-MM-dd')
+| summarize 
+    Logins = countif(name == "USER_LOGIN"),
+    Searches = countif(name == "API_FLIGHT_SEARCH"),
+    CartsCreated = countif(name == "API_CREATE_CART"),
+    OrdersConfirmed = countif(name == "API_ORDER_CONFIRMED"),
+    SectionViews = countif(name startswith "UI_VIEW_"),
+    UniqueUsers = dcount(tostring(customDimensions.userId))
+    by Date
+| order by Date desc
+`,
+}

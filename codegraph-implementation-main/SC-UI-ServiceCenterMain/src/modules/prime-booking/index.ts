@@ -1,0 +1,1 @@
+export { PrimeBooking } from './PrimeBooking'

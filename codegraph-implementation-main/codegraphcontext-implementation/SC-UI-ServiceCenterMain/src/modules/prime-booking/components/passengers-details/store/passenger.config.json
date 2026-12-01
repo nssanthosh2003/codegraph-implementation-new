@@ -1,0 +1,1937 @@
+{
+    "passengerTypes": [
+        {
+            "code": "ADT",
+            "name": "Adult (ADT)",
+            "count": 9,
+            "age_lower_bound": 12,
+            "age_upper_bound": 111,
+            "is_seated": true,
+            "can_travel_alone": true,
+            "is_loyalty_required": true,
+            "fields": [
+                {
+                    "field": {
+                        "fieldName": "Title",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_title",
+                        "ranking": 1,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^[a-zA-Z -]{1,20}$",
+                                    "errorMessage": "Title must contain only letters, spaces and hyphens (1-20 characters)"
+                                }
+                            ],
+                            "dropdown": [
+                                {
+                                    "name": "Mr",
+                                    "value": "mr"
+                                },
+                                {
+                                    "name": "Ms",
+                                    "value": "ms"
+                                },
+                                {
+                                    "name": "Mrs",
+                                    "value": "mrs"
+                                },
+                                {
+                                    "name": "Dr",
+                                    "value": "dr"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "First Name",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_firstname",
+                        "ranking": 3,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "First name is required"
+                                },
+                                {
+                                    "pattern": "^ {0}[A-Za-z\\u00C0-\\u1FFF\\u3040-\\uD7AF][A-Za-z\\u00C0-\\u1FFF\\u3040-\\uD7AF\\u2019 \\-.]{0,69}$",
+                                    "errorMessage": "First name must contain only letters and spaces (1-50 characters)"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Last Name",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_lastname",
+                        "ranking": 2,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                  {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "Last name is required"
+                                },
+                                {
+                                    "pattern": "^ {0}[A-Za-z\\u00C0-\\u1FFF\\u3040-\\uD7AF][A-Za-z\\u00C0-\\u1FFF\\u3040-\\uD7AF\\u2019 \\-.]{1,69}$",
+                                    "errorMessage": "Last name must contain only letters and spaces (2-50 characters)"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Gender",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_gender",
+                        "ranking": 4,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^(male|female|unknown)$",
+                                    "errorMessage": "Please select a valid gender"
+                                }
+                            ],
+                            "dropdown": [
+                                {
+                                    "name": "Male",
+                                    "value": "male"
+                                },
+                                {
+                                    "name": "Female",
+                                    "value": "female"
+                                },
+                                {
+                                    "name": "Other",
+                                    "value": "unknown"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "DOB",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_date_of_birth",
+                        "ranking": 5,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                                    "errorMessage": "Date of birth must be in YYYY-MM-DD format"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Loyalty Program",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_loyalty_program_code_passenger_form",
+                        "ranking": 6,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^[A-Za-z0-9\\s]{0,20}$",
+                                    "errorMessage": "Loyalty program code must be alphanumeric (max 20 characters)"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Member ID",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_member_id_passenger_form",
+                        "ranking": 7,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                
+                                {
+                                    "pattern": "^[A-Za-z0-9]{0,20}$",
+                                    "errorMessage": "Member ID must be alphanumeric (max 20 characters)"
+                                }
+                            ]
+                        }
+                    }
+                },
+              
+              
+                {
+                    "field": {
+                        "fieldName": "Country Code",
+                        "ui_id": "create_order.passenger_details.contact_details_form.contact_country_extension_code",
+                        "ranking": 12,
+                        "formType": "contact",
+                        "config": {
+                            "regex": [
+                                  {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "Country code is required"
+                                },
+                                {
+                                    "pattern": "^([+]?)([0-9]{1,7})$",
+                                    "errorMessage": "Country code must be 1-7 digits, optionally starting with +"
+                                }
+                            ]
+                       
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Contact No",
+                        "ui_id": "create_order.passenger_details.contact_details_form.contact_number",
+                        "ranking": 13,
+                        "formType": "contact",
+                        "config": {
+                            "regex": [
+                                  {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "Contact number is required"
+                                },
+                                {
+                                    "pattern": "^[0-9]{1,15}(x[0-9]{1,8})?$",
+                                    "errorMessage": "Contact number must be 1-15 digits with optional extension (x followed by 1-8 digits)"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Email",
+                        "ui_id": "create_order.passenger_details.contact_details_form.contact_email_id",
+                        "ranking": 11,
+                        "formType": "contact",
+                        "config": {
+                            "regex": [
+                                  {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "Email is required"
+                                },
+                                {
+                                    "pattern": "^[a-zA-Z0-9._%+-]{1,64}@[a-zA-Z0-9.-]{1,253}\\.[a-zA-Z]{2,}$",
+                                    "errorMessage": "Please enter a valid email address"
+                                }
+                            ]
+                        }
+                    }
+                },
+
+                    {
+                    "field": {
+                        "fieldName": "Title",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_title",
+                        "ranking": 1,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^[a-zA-Z -]{1,20}$",
+                                    "errorMessage": "Title must contain only letters, spaces and hyphens (1-20 characters)"
+                                }
+                            ],
+                            "dropdown": [
+                                {
+                                    "name": "Mr",
+                                    "value": "mr"
+                                },
+                                {
+                                    "name": "Ms",
+                                    "value": "ms"
+                                },
+                                {
+                                    "name": "Mrs",
+                                    "value": "mrs"
+                                },
+                                {
+                                    "name": "Dr",
+                                    "value": "dr"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "First Name",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_firstname",
+                        "ranking": 3,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "First name is required"
+                                },
+                                {
+                                    "pattern": "^[A-Za-z \\-.]{0,30}$",
+                                    "errorMessage": "First name must contain only letters and spaces (1-50 characters)"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Last Name",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_lastname",
+                        "ranking": 2,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                  {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "Last name is required"
+                                },
+                                {
+                                    "pattern": "^[A-Za-z \\-.]{0,30}$",
+                                    "errorMessage": "Last name must contain only letters and spaces (1-50 characters)"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Gender",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_gender",
+                        "ranking": 4,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^(male|female|unknown)$",
+                                    "errorMessage": "Please select a valid gender"
+                                }
+                            ],
+                            "dropdown": [
+                                {
+                                    "name": "Male",
+                                    "value": "male"
+                                },
+                                {
+                                    "name": "Female",
+                                    "value": "female"
+                                },
+                                {
+                                    "name": "Other",
+                                    "value": "unknown"
+                                }
+                            ]
+                        }
+                    }
+                },
+            
+                {
+                    "field": {
+                        "fieldName": "Document Type",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_type",
+                        "ranking": 20,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^(passport|visa)$",
+                                    "errorMessage": "Please select a valid document type"
+                                }
+                            ],
+                            "dropdown": [
+                                {
+                                    "name": "Passport",
+                                    "value": "passport"
+                                },
+                                {
+                                    "name": "Visa",
+                                    "value": "visa"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Document Number",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_number",
+                        "ranking": 21,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                  {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "Document number is required"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Issuance Date",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_issuance_date",
+                        "ranking": 22,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                                    "errorMessage": "Issuance date must be in YYYY-MM-DD format"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Expiry Date",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_expiry_date",
+                        "ranking": 23,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                                    "errorMessage": "Expiry date must be in YYYY-MM-DD format"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Issuance Country Code",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_issuance_country",
+                        "ranking": 24,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                  {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "Issuance Country is required"
+                                },
+                                {
+                                    "pattern": "^[a-zA-Z0-9]{2,3}$",
+                                    "errorMessage": "Please enter a valid country code"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Nationality Code",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_nationality",
+                        "ranking": 25,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                  {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "Nationality is required"
+                                },
+                                {
+                                    "pattern": "^[a-zA-Z0-9]{2,3}$",
+                                    "errorMessage": "Please enter a valid nationality code"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "code": "INS",
+            "name": "Infant With Seat (INS)",
+            "count": 9,
+            "age_lower_bound": 0,
+            "age_upper_bound": 2,
+            "is_seated": true,
+            "can_travel_alone": false,
+            "is_loyalty_required": false,
+            "fields": [
+                {
+                    "field": {
+                        "fieldName": "Title",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_title",
+                        "ranking": 1,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^[a-zA-Z -]{1,20}$",
+                                    "errorMessage": "Title must contain only letters, spaces and hyphens (1-20 characters)"
+                                }
+                            ],
+                            "dropdown": [
+                                {
+                                    "name": "Mr",
+                                    "value": "mr"
+                                },
+                                {
+                                    "name": "Ms",
+                                    "value": "ms"
+                                },
+                                {
+                                    "name": "Mrs",
+                                    "value": "mrs"
+                                },
+                                {
+                                    "name": "Dr",
+                                    "value": "dr"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "First Name",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_firstname",
+                        "ranking": 3,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "First name is required"
+                                },
+                                {
+                                    "pattern": "^ {0}[A-Za-z\\u00C0-\\u1FFF\\u3040-\\uD7AF][A-Za-z\\u00C0-\\u1FFF\\u3040-\\uD7AF\\u2019 \\-.]{0,69}$",
+                                    "errorMessage": "First name must contain only letters and spaces (1-50 characters)"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Last Name",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_lastname",
+                        "ranking": 2,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "Last name is required"
+                                },
+                                {
+                                    "pattern": "^ {0}[A-Za-z\\u00C0-\\u1FFF\\u3040-\\uD7AF][A-Za-z\\u00C0-\\u1FFF\\u3040-\\uD7AF\\u2019 \\-.]{1,69}$",
+                                    "errorMessage": "Last name must contain only letters and spaces (2-50 characters)"
+                                  
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Gender",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_gender",
+                        "ranking": 4,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^(male|female|unknown)$",
+                                    "errorMessage": "Please select a valid gender"
+                                }
+                            ],
+                            "dropdown": [
+                                {
+                                    "name": "Male",
+                                    "value": "male"
+                                },
+                                {
+                                    "name": "Female",
+                                    "value": "female"
+                                },
+                                {
+                                    "name": "Other",
+                                    "value": "unknown"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "DOB",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_date_of_birth",
+                        "ranking": 5,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                                    "errorMessage": "Date of birth must be in YYYY-MM-DD format"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Title",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_title",
+                        "ranking": 1,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^[a-zA-Z -]{1,20}$",
+                                    "errorMessage": "Title must contain only letters, spaces and hyphens (1-20 characters)"
+                                }
+                            ],
+                            "dropdown": [
+                                {
+                                    "name": "Mr",
+                                    "value": "mr"
+                                },
+                                {
+                                    "name": "Ms",
+                                    "value": "ms"
+                                },
+                                {
+                                    "name": "Mrs",
+                                    "value": "mrs"
+                                },
+                                {
+                                    "name": "Dr",
+                                    "value": "dr"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "First Name",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_firstname",
+                        "ranking": 3,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "First name is required"
+                                },
+                                {
+                                    "pattern": "^[A-Za-z \\-.]{0,30}$",
+                                    "errorMessage": "First name must contain only letters and spaces (1-50 characters)"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Last Name",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_lastname",
+                        "ranking": 2,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                  {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "Last name is required"
+                                },
+                                {
+                                    "pattern": "^[A-Za-z \\-.]{0,30}$",
+                                    "errorMessage": "Last name must contain only letters and spaces (1-50 characters)"
+                                }
+                            ]
+                        }
+                    }
+                },
+                  {
+                    "field": {
+                        "fieldName": "Gender",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_gender",
+                        "ranking": 4,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^(male|female|unknown)$",
+                                    "errorMessage": "Please select a valid gender"
+                                }
+                            ],
+                            "dropdown": [
+                                {
+                                    "name": "Male",
+                                    "value": "male"
+                                },
+                                {
+                                    "name": "Female",
+                                    "value": "female"
+                                },
+                                {
+                                    "name": "Other",
+                                    "value": "unknown"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Document Type",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_type",
+                        "ranking": 20,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^(passport|visa)$",
+                                    "errorMessage": "Please select a valid document type"
+                                }
+                            ],
+                            "dropdown": [
+                                {
+                                    "name": "Passport",
+                                    "value": "passport"
+                                },
+                                {
+                                    "name": "Visa",
+                                    "value": "visa"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Document Number",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_number",
+                        "ranking": 21,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "Document number is required"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Issuance Date",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_issuance_date",
+                        "ranking": 22,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                                    "errorMessage": "Issuance date must be in YYYY-MM-DD format"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Expiry Date",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_expiry_date",
+                        "ranking": 23,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                                    "errorMessage": "Expiry date must be in YYYY-MM-DD format"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Issuance Country Code",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_issuance_country",
+                        "ranking": 24,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "Issuance Country is required"
+                                },
+                                {
+                                    "pattern": "^[a-zA-Z0-9]{2,3}$",
+                                    "errorMessage": "Please enter a valid country code"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Nationality Code",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_nationality",
+                        "ranking": 25,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "Nationality is required"
+                                },
+                                {
+                                    "pattern": "^[a-zA-Z0-9]{2,3}$",
+                                    "errorMessage": "Please enter a valid nationality code"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "code": "C15",
+            "name": "Child 12-15 (C15)",
+            "count": 9,
+            "age_lower_bound": 12,
+            "age_upper_bound": 15,
+            "is_seated": true,
+            "can_travel_alone": false,
+            "is_loyalty_required": true,
+            "fields": [
+                {
+                    "field": {
+                        "fieldName": "Title",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_title",
+                        "ranking": 1,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                               
+                                {
+                                    "pattern": "^[a-zA-Z -]{1,20}$",
+                                    "errorMessage": "Title must contain only letters, spaces and hyphens (1-20 characters)"
+                                }
+                            ],
+                            "dropdown": [
+                                {
+                                    "name": "Mr",
+                                    "value": "mr"
+                                },
+                                {
+                                    "name": "Ms",
+                                    "value": "ms"
+                                },
+                                {
+                                    "name": "Mrs",
+                                    "value": "mrs"
+                                },
+                                {
+                                    "name": "Dr",
+                                    "value": "dr"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "First Name",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_firstname",
+                        "ranking": 3,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "First name is required"
+                                },
+                                {
+                                    "pattern": "^ {0}[A-Za-z\\u00C0-\\u1FFF\\u3040-\\uD7AF][A-Za-z\\u00C0-\\u1FFF\\u3040-\\uD7AF\\u2019 \\-.]{0,69}$",
+                                    "errorMessage": "First name must contain only letters and spaces (1-50 characters)"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Last Name",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_lastname",
+                        "ranking": 2,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "Last name is required"
+                                },
+                                {
+                                    "pattern": "^ {0}[A-Za-z\\u00C0-\\u1FFF\\u3040-\\uD7AF][A-Za-z\\u00C0-\\u1FFF\\u3040-\\uD7AF\\u2019 \\-.]{1,69}$",
+                                    "errorMessage": "Last name must contain only letters and spaces (2-50 characters)"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Gender",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_gender",
+                        "ranking": 4,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^(male|female|unknown)$",
+                                    "errorMessage": "Please select a valid gender"
+                                }
+                            ],
+                            "dropdown": [
+                                {
+                                    "name": "Male",
+                                    "value": "male"
+                                },
+                                {
+                                    "name": "Female",
+                                    "value": "female"
+                                },
+                                {
+                                    "name": "Other",
+                                    "value": "unknown"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "DOB",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_date_of_birth",
+                        "ranking": 5,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                                    "errorMessage": "Date of birth must be in YYYY-MM-DD format"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Loyalty Program",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_loyalty_program_code_passenger_form",
+                        "ranking": 6,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^[A-Za-z0-9\\s]{0,20}$",
+                                    "errorMessage": "Loyalty program code must be alphanumeric (max 20 characters)"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Member ID",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_member_id_passenger_form",
+                        "ranking": 7,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^[A-Za-z0-9]{0,20}$",
+                                    "errorMessage": "Member ID must be alphanumeric (max 20 characters)"
+                                }
+                            ]
+                        }
+                    }
+                },
+                    {
+                    "field": {
+                        "fieldName": "Title",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_title",
+                        "ranking": 1,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^[a-zA-Z -]{1,20}$",
+                                    "errorMessage": "Title must contain only letters, spaces and hyphens (1-20 characters)"
+                                }
+                            ],
+                            "dropdown": [
+                                {
+                                    "name": "Mr",
+                                    "value": "mr"
+                                },
+                                {
+                                    "name": "Ms",
+                                    "value": "ms"
+                                },
+                                {
+                                    "name": "Mrs",
+                                    "value": "mrs"
+                                },
+                                {
+                                    "name": "Dr",
+                                    "value": "dr"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "First Name",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_firstname",
+                        "ranking": 3,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "First name is required"
+                                },
+                                {
+                                    "pattern": "^[A-Za-z \\-.]{0,30}$",
+                                    "errorMessage": "First name must contain only letters and spaces (1-50 characters)"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Last Name",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_lastname",
+                        "ranking": 2,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                  {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "Last name is required"
+                                },
+                                {
+                                    "pattern": "^[A-Za-z \\-.]{0,30}$",
+                                    "errorMessage": "Last name must contain only letters and spaces (1-50 characters)"
+                                }
+                            ]
+                        }
+                    }
+                },
+                  {
+                    "field": {
+                        "fieldName": "Gender",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_gender",
+                        "ranking": 4,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^(male|female|unknown)$",
+                                    "errorMessage": "Please select a valid gender"
+                                }
+                            ],
+                            "dropdown": [
+                                {
+                                    "name": "Male",
+                                    "value": "male"
+                                },
+                                {
+                                    "name": "Female",
+                                    "value": "female"
+                                },
+                                {
+                                    "name": "Other",
+                                    "value": "unknown"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Document Type",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_type",
+                        "ranking": 20,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^(passport|visa)$",
+                                    "errorMessage": "Please select a valid document type"
+                                }
+                            ],
+                            "dropdown": [
+                                {
+                                    "name": "Passport",
+                                    "value": "passport"
+                                },
+                                {
+                                    "name": "Visa",
+                                    "value": "visa"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Document Number",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_number",
+                        "ranking": 21,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "Document number is required"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Issuance Date",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_issuance_date",
+                        "ranking": 22,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                                    "errorMessage": "Issuance date must be in YYYY-MM-DD format"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Expiry Date",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_expiry_date",
+                        "ranking": 23,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                                    "errorMessage": "Expiry date must be in YYYY-MM-DD format"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Issuance Country Code",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_issuance_country",
+                        "ranking": 24,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "Issuance Country is required"
+                                },
+                                {
+                                    "pattern": "^[a-zA-Z0-9]{2,3}$",
+                                    "errorMessage": "Please enter a valid country code"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Nationality Code",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_nationality",
+                        "ranking": 25,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "Nationality is required"
+                                },
+                                {
+                                    "pattern": "^[a-zA-Z0-9]{2,3}$",
+                                    "errorMessage": "Please enter a valid nationality code"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "code": "INF",
+            "name": "Infant (INF)",
+            "count": 9,
+            "age_lower_bound": 0,
+            "age_upper_bound": 2,
+            "is_seated": false,
+            "can_travel_alone": false,
+            "is_loyalty_required": false,
+            "fields": [
+                {
+                    "field": {
+                        "fieldName": "Title",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_title",
+                        "ranking": 1,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^[a-zA-Z -]{1,20}$",
+                                    "errorMessage": "Title must contain only letters, spaces and hyphens (1-20 characters)"
+                                }
+                            ],
+                            "dropdown": [
+                                {
+                                    "name": "Mr",
+                                    "value": "mr"
+                                },
+                                {
+                                    "name": "Ms",
+                                    "value": "ms"
+                                },
+                                {
+                                    "name": "Mrs",
+                                    "value": "mrs"
+                                },
+                                {
+                                    "name": "Dr",
+                                    "value": "dr"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "First Name",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_firstname",
+                        "ranking": 3,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "First name is required"
+                                },
+                                {
+                                    "pattern": "^ {0}[A-Za-z\\u00C0-\\u1FFF\\u3040-\\uD7AF][A-Za-z\\u00C0-\\u1FFF\\u3040-\\uD7AF\\u2019 \\-.]{0,69}$",
+                                    "errorMessage": "First name must contain only letters and spaces (1-50 characters)"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Last Name",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_lastname",
+                        "ranking": 2,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "Last name is required"
+                                },
+                                {
+                                    "pattern": "^ {0}[A-Za-z\\u00C0-\\u1FFF\\u3040-\\uD7AF][A-Za-z\\u00C0-\\u1FFF\\u3040-\\uD7AF\\u2019 \\-.]{1,69}$",
+                                    "errorMessage": "Last name must contain only letters and spaces (2-50 characters)"
+                                  
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Gender",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_gender",
+                        "ranking": 4,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^(male|female|unknown)$",
+                                    "errorMessage": "Please select a valid gender"
+                                }
+                            ],
+                            "dropdown": [
+                                {
+                                    "name": "Male",
+                                    "value": "male"
+                                },
+                                {
+                                    "name": "Female",
+                                    "value": "female"
+                                },
+                                {
+                                    "name": "Other",
+                                    "value": "unknown"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "DOB",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_date_of_birth",
+                        "ranking": 5,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                                    "errorMessage": "Date of birth must be in YYYY-MM-DD format"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Select Adult Passenger",
+                        "ui_id": "create_order.passenger_details.infant_association.infant_association_selection",
+                        "ranking": 6,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                               
+                                {
+                                    "pattern": "^[a-zA-Z0-9-]{1,20}$",
+                                    "errorMessage": "Please select a valid adult passenger (1-20 alphanumeric characters and hyphens)"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Title",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_title",
+                        "ranking": 1,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^[a-zA-Z -]{1,20}$",
+                                    "errorMessage": "Title must contain only letters, spaces and hyphens (1-20 characters)"
+                                }
+                            ],
+                            "dropdown": [
+                                {
+                                    "name": "Mr",
+                                    "value": "mr"
+                                },
+                                {
+                                    "name": "Ms",
+                                    "value": "ms"
+                                },
+                                {
+                                    "name": "Mrs",
+                                    "value": "mrs"
+                                },
+                                {
+                                    "name": "Dr",
+                                    "value": "dr"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "First Name",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_firstname",
+                        "ranking": 3,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "First name is required"
+                                },
+                                {
+                                    "pattern": "^[A-Za-z \\-.]{0,30}$",
+                                    "errorMessage": "First name must contain only letters and spaces (1-50 characters)"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Last Name",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_lastname",
+                        "ranking": 2,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                  {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "Last name is required"
+                                },
+                                {
+                                    "pattern": "^[A-Za-z \\-.]{0,30}$",
+                                    "errorMessage": "Last name must contain only letters and spaces (1-50 characters)"
+                                }
+                            ]
+                        }
+                    }
+                },
+                  {
+                    "field": {
+                        "fieldName": "Gender",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_gender",
+                        "ranking": 4,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^(male|female|unknown)$",
+                                    "errorMessage": "Please select a valid gender"
+                                }
+                            ],
+                            "dropdown": [
+                                {
+                                    "name": "Male",
+                                    "value": "male"
+                                },
+                                {
+                                    "name": "Female",
+                                    "value": "female"
+                                },
+                                {
+                                    "name": "Other",
+                                    "value": "unknown"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Document Type",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_type",
+                        "ranking": 20,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^(passport|visa)$",
+                                    "errorMessage": "Please select a valid document type"
+                                }
+                            ],
+                            "dropdown": [
+                                {
+                                    "name": "Passport",
+                                    "value": "passport"
+                                },
+                                {
+                                    "name": "Visa",
+                                    "value": "visa"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Document Number",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_number",
+                        "ranking": 21,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "Document number is required"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Issuance Date",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_issuance_date",
+                        "ranking": 22,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                                    "errorMessage": "Issuance date must be in YYYY-MM-DD format"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Expiry Date",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_expiry_date",
+                        "ranking": 23,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                                    "errorMessage": "Expiry date must be in YYYY-MM-DD format"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Issuance Country Code",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_issuance_country",
+                        "ranking": 24,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "Issuance Country is required"
+                                },
+                                {
+                                    "pattern": "^[a-zA-Z0-9]{2,3}$",
+                                    "errorMessage": "Please enter a valid country code"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Nationality Code",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_nationality",
+                        "ranking": 25,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "Nationality is required"
+                                },
+                                {
+                                    "pattern": "^[a-zA-Z0-9]{2,3}$",
+                                    "errorMessage": "Please enter a valid nationality code"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "code": "CHD",
+            "name": "Child (CHD)",
+            "count": 9,
+            "age_lower_bound": 2,
+            "age_upper_bound": 12,
+            "is_seated": true,
+            "can_travel_alone": false,
+            "is_loyalty_required": true,
+            "fields": [
+                {
+                    "field": {
+                        "fieldName": "Title",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_title",
+                        "ranking": 1,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^[a-zA-Z -]{1,20}$",
+                                    "errorMessage": "Title must contain only letters, spaces and hyphens (1-20 characters)"
+                                }
+                            ],
+                            "dropdown": [
+                                {
+                                    "name": "Mr",
+                                    "value": "mr"
+                                },
+                                {
+                                    "name": "Ms",
+                                    "value": "ms"
+                                },
+                                {
+                                    "name": "Mrs",
+                                    "value": "mrs"
+                                },
+                                {
+                                    "name": "Dr",
+                                    "value": "dr"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "First Name",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_firstname",
+                        "ranking": 3,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "First name is required"
+                                },
+                                {
+                                    "pattern": "^ {0}[A-Za-z\\u00C0-\\u1FFF\\u3040-\\uD7AF][A-Za-z\\u00C0-\\u1FFF\\u3040-\\uD7AF\\u2019 \\-.]{0,69}$",
+                                    "errorMessage": "First name must contain only letters and spaces (1-50 characters)"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Last Name",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_lastname",
+                        "ranking": 2,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "Last name is required"
+                                },
+                                {
+                                    "pattern": "^ {0}[A-Za-z\\u00C0-\\u1FFF\\u3040-\\uD7AF][A-Za-z\\u00C0-\\u1FFF\\u3040-\\uD7AF\\u2019 \\-.]{1,69}$",
+                                    "errorMessage": "Last name must contain only letters and spaces (2-50 characters)"
+                                   
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Gender",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_gender",
+                        "ranking": 4,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^(male|female|unknown)$",
+                                    "errorMessage": "Please select a valid gender"
+                                }
+                            ],
+                            "dropdown": [
+                                {
+                                    "name": "Male",
+                                    "value": "male"
+                                },
+                                {
+                                    "name": "Female",
+                                    "value": "female"
+                                },
+                                {
+                                    "name": "Other",
+                                    "value": "unknown"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "DOB",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_date_of_birth",
+                        "ranking": 5,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                                    "errorMessage": "Date of birth must be in YYYY-MM-DD format"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Loyalty Program",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_loyalty_program_code_passenger_form",
+                        "ranking": 6,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^[A-Za-z0-9\\s]{0,20}$",
+                                    "errorMessage": "Loyalty program code must be alphanumeric (max 20 characters)"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Member ID",
+                        "ui_id": "create_order.passenger_details.personal_details_form.passenger_member_id_passenger_form",
+                        "ranking": 7,
+                        "formType": "personal",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^[A-Za-z0-9]{0,20}$",
+                                    "errorMessage": "Member ID must be alphanumeric (max 20 characters)"
+                                }
+                            ]
+                        }
+                    }
+                },
+                    {
+                    "field": {
+                        "fieldName": "Title",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_title",
+                        "ranking": 1,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^[a-zA-Z -]{1,20}$",
+                                    "errorMessage": "Title must contain only letters, spaces and hyphens (1-20 characters)"
+                                }
+                            ],
+                            "dropdown": [
+                                {
+                                    "name": "Mr",
+                                    "value": "mr"
+                                },
+                                {
+                                    "name": "Ms",
+                                    "value": "ms"
+                                },
+                                {
+                                    "name": "Mrs",
+                                    "value": "mrs"
+                                },
+                                {
+                                    "name": "Dr",
+                                    "value": "dr"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "First Name",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_firstname",
+                        "ranking": 3,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "First name is required"
+                                },
+                                {
+                                    "pattern": "^[A-Za-z \\-.]{0,30}$",
+                                    "errorMessage": "First name must contain only letters and spaces (1-50 characters)"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Last Name",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_lastname",
+                        "ranking": 2,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                  {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "Last name is required"
+                                },
+                                {
+                                    "pattern": "^[A-Za-z \\-.]{0,30}$",
+                                    "errorMessage": "Last name must contain only letters and spaces (1-50 characters)"
+                                }
+                            ]
+                        }
+                    }
+                },
+                  {
+                    "field": {
+                        "fieldName": "Gender",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_gender",
+                        "ranking": 4,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^(male|female|unknown)$",
+                                    "errorMessage": "Please select a valid gender"
+                                }
+                            ],
+                            "dropdown": [
+                                {
+                                    "name": "Male",
+                                    "value": "male"
+                                },
+                                {
+                                    "name": "Female",
+                                    "value": "female"
+                                },
+                                {
+                                    "name": "Other",
+                                    "value": "unknown"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Document Type",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_type",
+                        "ranking": 20,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^(passport|visa)$",
+                                    "errorMessage": "Please select a valid document type"
+                                }
+                            ],
+                            "dropdown": [
+                                {
+                                    "name": "Passport",
+                                    "value": "passport"
+                                },
+                                {
+                                    "name": "Visa",
+                                    "value": "visa"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Document Number",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_number",
+                        "ranking": 21,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "Document number is required"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Issuance Date",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_issuance_date",
+                        "ranking": 22,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                                    "errorMessage": "Issuance date must be in YYYY-MM-DD format"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Expiry Date",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_expiry_date",
+                        "ranking": 23,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                                    "errorMessage": "Expiry date must be in YYYY-MM-DD format"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Issuance Country Code",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_issuance_country",
+                        "ranking": 24,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "Issuance Country is required"
+                                },
+                                {
+                                    "pattern": "^[a-zA-Z0-9]{2,3}$",
+                                    "errorMessage": "Please enter a valid country code"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "field": {
+                        "fieldName": "Nationality Code",
+                        "ui_id": "create_order.passenger_details.travel_document_details_form.travel_document_nationality",
+                        "ranking": 25,
+                        "formType": "travelDocument",
+                        "config": {
+                            "regex": [
+                                {
+                                    "pattern": "^.*\\S.*$",
+                                    "errorMessage": "Nationality is required"
+                                },
+                                {
+                                    "pattern": "^[a-zA-Z0-9]{2,3}$",
+                                    "errorMessage": "Please enter a valid nationality code"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

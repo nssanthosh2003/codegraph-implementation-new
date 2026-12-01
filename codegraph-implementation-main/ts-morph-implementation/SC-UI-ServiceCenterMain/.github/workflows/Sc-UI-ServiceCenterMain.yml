@@ -1,0 +1,204 @@
+
+
+name: SC-UI-ServiceCenterMain Deployment
+on:
+    schedule:
+        # - cron : '0 16 * * *'
+        - cron : '30 17 * * *'
+        - cron : '0 11 * * *'
+    
+    workflow_dispatch:
+env:
+  # REPO_NAME: SC-UI-ServiceCenterMain
+  REPO_NAME: app-test-finnair-fra-frontend
+  DIRECTORY : build/standalone
+  # SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+  # SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+
+
+jobs:
+
+  version-bump-and-build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: increament-two
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node.js version
+        uses: actions/setup-node@v3
+        with:
+          node-version: '22.x'
+              
+      # - name: Configure git
+      #   run: |
+      #     git config user.name "github-actions[bot]"
+      #     git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      # - name: Bump version (patch)
+      #   run: |
+      #     npm version patch --no-git-tag-version
+
+      # - name: Get version
+      #   id: get_version
+      #   run: |
+      #     VERSION=$(jq -r .version package.json)
+      #     echo "VERSION=$VERSION" >> $GITHUB_OUTPUT
+        
+      # - name: Commit and push version bump
+      #   run: |
+      #     git add package.json
+      #     git commit -m "chore: bump version to v${{ steps.get_version.outputs.VERSION }} [skip ci]"
+      #     git push origin HEAD:${{ github.ref_name }}
+
+      - name: npm install, build, and test
+        run: |
+          npm install --legacy-peer-deps
+          npm run build
+          mkdir -p build/standalone
+          cp -r .next/standalone/* build/standalone/
+          cp -r .next build/standalone/.next/
+          cp -r public build/standalone/
+    
+    
+      # - name: SonarQube Analysis
+      #   uses: sonarsource/sonarqube-scan-action@v5.2.0
+    
+    
+      # - name: Sonare Gateway Check
+      #   uses: sonarsource/sonarqube-quality-gate-action@master
+    
+    
+      # - name: Remove Dev Dependencies
+      #   shell: bash
+      #   run: |
+      #     pushd './${{ env.DIRECTORY}}'
+      #     # npm prune --production
+      #     popd
+
+      - name: Zip artifact for deployment
+        run: |
+            zip ${{ env.REPO_NAME }}.zip ./* -r -x "node_modules/*"
+            ls
+    
+    
+      - name: Upload artifact for deployment job
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{github.event.repository.name}}
+          path: ${{ env.REPO_NAME }}.zip
+    
+      # Cleanup steps for build job
+      - name: Cleanup build artifacts
+        if: always()
+        run: |
+          rm -f ${{ env.REPO_NAME }}.zip
+          rm -rf ./build/standalone 2>/dev/null || true
+          rm -rf ./build/static 2>/dev/null || true
+          echo "Build job cleanup completed"
+  # Deploy to DEV Environment
+  # deploy-DEV:
+  #   needs : build
+  #   runs-on: ubuntu-latest
+  #   permissions:
+  #     id-token: write
+  #     contents: read 
+    
+  #   steps:
+  #     - name: Extract Project name from repo name 
+  #       id: project
+  #       run: |
+  #         echo "name=ServiceCenter-UI" >> $GITHUB_OUTPUT
+
+  #     - name: Download artifact from build job
+  #       uses: actions/download-artifact@v4
+  #       with:
+  #         name: ${{github.event.repository.name}}
+    
+  #     - name: Unzip artifact for deployment
+  #       run: unzip -o ${{ env.REPO_NAME }}.zip -d $GITHUB_WORKSPACE
+    
+  #     - name: Login to Azure using OIDC
+  #       uses: azure/login@v2
+  #       with:
+  #         client-id: ${{ secrets.AZURE_CLIENT_ID }}
+  #         tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+  #         subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+    
+  #     - name: "Deploy to Azure Web App"
+  #       id: deploy-to-webapp
+  #       uses: azure/webapps-deploy@v3
+  #       with:
+  #         app-name: "${{steps.project.outputs.name}}"
+  #         slot-name: "Production"
+  #         package: ./build/standalone
+
+
+          
+  #     - name: Cleanup deployment artifacts
+  #       if: always()
+  #       run: |
+  #         rm -f ${{ env.REPO_NAME }}.zip
+  #         rm -rf $GITHUB_WORKSPACE/* 2>/dev/null || true
+  #         echo "Deployment artifacts cleanup completed"
+
+
+
+
+  # Deploy to UAT Environment
+  deploy-UAT:
+    # needs : [build,deploy-DEV]
+    needs : [version-bump-and-build]
+    runs-on: ubuntu-latest
+    environment: 
+        name: UAT
+    permissions:
+      id-token: write
+      contents: read 
+    
+    steps:
+      - name: Extract Project name from repo name 
+        id: project
+        run: |
+          REPO_NAME="app-test-finnair-fra-frontend"
+          PROJECT_NAME=${REPO_NAME}
+          echo "name=$PROJECT_NAME" >> $GITHUB_OUTPUT
+
+      - name: Download artifact from build job
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{github.event.repository.name}}
+    
+      - name: Unzip artifact for deployment
+        run: unzip -o ${{ env.REPO_NAME }}.zip -d $GITHUB_WORKSPACE
+    
+      - name: Login to Azure using OIDC
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+    
+      - name: "Deploy to Azure Web App"
+        id: deploy-to-webapp
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: "${{steps.project.outputs.name}}"
+          slot-name: "Production"
+          package: ./build/standalone
+
+
+          
+      - name: Cleanup deployment artifacts
+        if: always()
+        run: |
+          rm -f ${{ env.REPO_NAME }}.zip
+          rm -rf $GITHUB_WORKSPACE/* 2>/dev/null || true
+          echo "Deployment artifacts cleanup completed"
+

@@ -1,0 +1,21 @@
+node_modules
+.next
+.env
+.env.local
+API INTE
+flight-result-change.txt
+package-lock.json
+.npmrc
+
+need-to-remove-UI-ids.txt
+coverage-overview
+
+dynamicmapped.config.json
+
+staticmapped.config.json
+coverage-overview
+coverage
+# graphify
+.graphify-venv/
+graphify-out/cache/
+scripts/codegraph/.env.codegraph

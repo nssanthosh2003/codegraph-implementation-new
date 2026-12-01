@@ -1,0 +1,1 @@
+export { default as TripType } from './TripType';

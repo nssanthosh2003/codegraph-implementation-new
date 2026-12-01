@@ -1,0 +1,1718 @@
+{
+  "Country": {
+    "dropdown": [
+      {
+        "name": "Afghanistan",
+        "value": "AF"
+      },
+      {
+        "name": "Albania",
+        "value": "AL"
+      },
+      {
+        "name": "Algeria",
+        "value": "DZ"
+      },
+      {
+        "name": "American Samoa",
+        "value": "AS"
+      },
+      {
+        "name": "Angola",
+        "value": "AO"
+      },
+      {
+        "name": "Anguilla",
+        "value": "AI"
+      },
+      {
+        "name": "Antigua and Barbuda",
+        "value": "AG"
+      },
+      {
+        "name": "Argentina",
+        "value": "AR"
+      },
+      {
+        "name": "Armenia",
+        "value": "AM"
+      },
+      {
+        "name": "Aruba",
+        "value": "AW"
+      },
+      {
+        "name": "Australia",
+        "value": "AU"
+      },
+      {
+        "name": "Austria",
+        "value": "AT"
+      },
+      {
+        "name": "Azerbaijan",
+        "value": "AZ"
+      },
+      {
+        "name": "Bahamas",
+        "value": "BS"
+      },
+      {
+        "name": "Bahrain",
+        "value": "BH"
+      },
+      {
+        "name": "Bangladesh",
+        "value": "BD"
+      },
+      {
+        "name": "Barbados",
+        "value": "BB"
+      },
+      {
+        "name": "Belarus",
+        "value": "BY"
+      },
+      {
+        "name": "Belgium",
+        "value": "BE"
+      },
+      {
+        "name": "Belize",
+        "value": "BZ"
+      },
+      {
+        "name": "Benin",
+        "value": "BJ"
+      },
+      {
+        "name": "Bermuda",
+        "value": "BM"
+      },
+      {
+        "name": "Bhutan",
+        "value": "BT"
+      },
+      {
+        "name": "Bolivia",
+        "value": "BO"
+      },
+      {
+        "name": "Bonaire St Eustatius And Saba",
+        "value": "BQ"
+      },
+      {
+        "name": "Bosnia-Herzegovina",
+        "value": "BA"
+      },
+      {
+        "name": "Botswana",
+        "value": "BW"
+      },
+      {
+        "name": "Brazil",
+        "value": "BR"
+      },
+      {
+        "name": "Brunei Darussalam",
+        "value": "BN"
+      },
+      {
+        "name": "Bulgaria",
+        "value": "BG"
+      },
+      {
+        "name": "Burkina Faso",
+        "value": "BF"
+      },
+      {
+        "name": "Burundi",
+        "value": "BI"
+      },
+      {
+        "name": "Cambodia",
+        "value": "KH"
+      },
+      {
+        "name": "Cameroon (Republic of)",
+        "value": "CM"
+      },
+      {
+        "name": "Canada",
+        "value": "CA"
+      },
+      {
+        "name": "Cape Verde (Republic of)",
+        "value": "CV"
+      },
+      {
+        "name": "Cayman Islands",
+        "value": "KY"
+      },
+      {
+        "name": "Central African Republic",
+        "value": "CF"
+      },
+      {
+        "name": "Chad",
+        "value": "TD"
+      },
+      {
+        "name": "Chile",
+        "value": "CL"
+      },
+      {
+        "name": "China",
+        "value": "CN"
+      },
+      {
+        "name": "Christmas Island",
+        "value": "CX"
+      },
+      {
+        "name": "Cocos Islands",
+        "value": "CC"
+      },
+      {
+        "name": "Colombia",
+        "value": "CO"
+      },
+      {
+        "name": "Comoros",
+        "value": "KM"
+      },
+      {
+        "name": "Congo (Democratic Republic of)",
+        "value": "CD"
+      },
+      {
+        "name": "Congo Brazzaville",
+        "value": "CG"
+      },
+      {
+        "name": "Cook Islands",
+        "value": "CK"
+      },
+      {
+        "name": "Costa Rica",
+        "value": "CR"
+      },
+      {
+        "name": "Cote d'Ivoire",
+        "value": "CI"
+      },
+      {
+        "name": "Croatia",
+        "value": "HR"
+      },
+      {
+        "name": "Cuba",
+        "value": "CU"
+      },
+      {
+        "name": "Curaçao",
+        "value": "CW"
+      },
+      {
+        "name": "Cyprus",
+        "value": "CY"
+      },
+      {
+        "name": "Czech Republic",
+        "value": "CZ"
+      },
+      {
+        "name": "Denmark",
+        "value": "DK"
+      },
+      {
+        "name": "Djibouti",
+        "value": "DJ"
+      },
+      {
+        "name": "Dominica",
+        "value": "DM"
+      },
+      {
+        "name": "Dominican Republic",
+        "value": "DO"
+      },
+      {
+        "name": "Ecuador",
+        "value": "EC"
+      },
+      {
+        "name": "Egypt",
+        "value": "EG"
+      },
+      {
+        "name": "El Salvador",
+        "value": "SV"
+      },
+      {
+        "name": "Equatorial Guinea",
+        "value": "GQ"
+      },
+      {
+        "name": "Eritrea",
+        "value": "ER"
+      },
+      {
+        "name": "Estonia",
+        "value": "EE"
+      },
+      {
+        "name": "Eswatini",
+        "value": "SZ"
+      },
+      {
+        "name": "Ethiopia",
+        "value": "ET"
+      },
+      {
+        "name": "Falkland Islands",
+        "value": "FK"
+      },
+      {
+        "name": "Faroe Islands",
+        "value": "FO"
+      },
+      {
+        "name": "Fictitious Points",
+        "value": "ZZ"
+      },
+      {
+        "name": "Fiji",
+        "value": "FJ"
+      },
+      {
+        "name": "Finland",
+        "value": "FI"
+      },
+      {
+        "name": "France",
+        "value": "FR"
+      },
+      {
+        "name": "French Guiana",
+        "value": "GF"
+      },
+      {
+        "name": "French Polynesia",
+        "value": "PF"
+      },
+      {
+        "name": "Gabon",
+        "value": "GA"
+      },
+      {
+        "name": "Gambia",
+        "value": "GM"
+      },
+      {
+        "name": "Georgia",
+        "value": "GE"
+      },
+      {
+        "name": "Germany",
+        "value": "DE"
+      },
+      {
+        "name": "Ghana",
+        "value": "GH"
+      },
+      {
+        "name": "Gibraltar",
+        "value": "GI"
+      },
+      {
+        "name": "Greece",
+        "value": "GR"
+      },
+      {
+        "name": "Greenland",
+        "value": "GL"
+      },
+      {
+        "name": "Grenada",
+        "value": "GD"
+      },
+      {
+        "name": "Guadeloupe",
+        "value": "GP"
+      },
+      {
+        "name": "Guam",
+        "value": "GU"
+      },
+      {
+        "name": "Guatemala",
+        "value": "GT"
+      },
+      {
+        "name": "Guinea",
+        "value": "GN"
+      },
+      {
+        "name": "Guinea Bissau",
+        "value": "GW"
+      },
+      {
+        "name": "Guyana",
+        "value": "GY"
+      },
+      {
+        "name": "Haiti",
+        "value": "HT"
+      },
+      {
+        "name": "Honduras",
+        "value": "HN"
+      },
+      {
+        "name": "Hong Kong (SAR of China)",
+        "value": "HK"
+      },
+      {
+        "name": "Hungary",
+        "value": "HU"
+      },
+      {
+        "name": "Iceland",
+        "value": "IS"
+      },
+      {
+        "name": "India",
+        "value": "IN"
+      },
+      {
+        "name": "Indonesia",
+        "value": "ID"
+      },
+      {
+        "name": "Iran",
+        "value": "IR"
+      },
+      {
+        "name": "Iraq",
+        "value": "IQ"
+      },
+      {
+        "name": "Ireland (Republic of)",
+        "value": "IE"
+      },
+      {
+        "name": "Israel",
+        "value": "IL"
+      },
+      {
+        "name": "Italy",
+        "value": "IT"
+      },
+      {
+        "name": "Jamaica",
+        "value": "JM"
+      },
+      {
+        "name": "Japan",
+        "value": "JP"
+      },
+      {
+        "name": "Jordan",
+        "value": "JO"
+      },
+      {
+        "name": "Kazakhstan",
+        "value": "KZ"
+      },
+      {
+        "name": "Kenya",
+        "value": "KE"
+      },
+      {
+        "name": "Kiribati",
+        "value": "KI"
+      },
+      {
+        "name": "Korea (Democratic People's Republic Of)",
+        "value": "KP"
+      },
+      {
+        "name": "Korea (Republic of)",
+        "value": "KR"
+      },
+      {
+        "name": "Kuwait",
+        "value": "KW"
+      },
+      {
+        "name": "Kyrgyzstan",
+        "value": "KG"
+      },
+      {
+        "name": "Lao (People's Democratic Republic)",
+        "value": "LA"
+      },
+      {
+        "name": "Latvia",
+        "value": "LV"
+      },
+      {
+        "name": "Lebanon",
+        "value": "LB"
+      },
+      {
+        "name": "Lesotho",
+        "value": "LS"
+      },
+      {
+        "name": "Liberia",
+        "value": "LR"
+      },
+      {
+        "name": "Libya",
+        "value": "LY"
+      },
+      {
+        "name": "Lithuania",
+        "value": "LT"
+      },
+      {
+        "name": "Luxembourg",
+        "value": "LU"
+      },
+      {
+        "name": "Macao (SAR of China)",
+        "value": "MO"
+      },
+      {
+        "name": "Madagascar Island",
+        "value": "MG"
+      },
+      {
+        "name": "Malawi",
+        "value": "MW"
+      },
+      {
+        "name": "Malaysia",
+        "value": "MY"
+      },
+      {
+        "name": "Maldives Islands",
+        "value": "MV"
+      },
+      {
+        "name": "Mali",
+        "value": "ML"
+      },
+      {
+        "name": "Malta",
+        "value": "MT"
+      },
+      {
+        "name": "Marshall Islands",
+        "value": "MH"
+      },
+      {
+        "name": "Martinique",
+        "value": "MQ"
+      },
+      {
+        "name": "Mauritania",
+        "value": "MR"
+      },
+      {
+        "name": "Mauritius Island",
+        "value": "MU"
+      },
+      {
+        "name": "Mayotte",
+        "value": "YT"
+      },
+      {
+        "name": "Mexico",
+        "value": "MX"
+      },
+      {
+        "name": "Micronesia",
+        "value": "FM"
+      },
+      {
+        "name": "Moldova",
+        "value": "MD"
+      },
+      {
+        "name": "Monaco",
+        "value": "MC"
+      },
+      {
+        "name": "Mongolia",
+        "value": "MN"
+      },
+      {
+        "name": "Montenegro",
+        "value": "ME"
+      },
+      {
+        "name": "Montserrat",
+        "value": "MS"
+      },
+      {
+        "name": "Morocco",
+        "value": "MA"
+      },
+      {
+        "name": "Mozambique",
+        "value": "MZ"
+      },
+      {
+        "name": "Myanmar",
+        "value": "MM"
+      },
+      {
+        "name": "Namibia",
+        "value": "NA"
+      },
+      {
+        "name": "Nauru",
+        "value": "NR"
+      },
+      {
+        "name": "Nepal",
+        "value": "NP"
+      },
+      {
+        "name": "Netherlands",
+        "value": "NL"
+      },
+      {
+        "name": "New Caledonia",
+        "value": "NC"
+      },
+      {
+        "name": "New Zealand",
+        "value": "NZ"
+      },
+      {
+        "name": "Nicaragua",
+        "value": "NI"
+      },
+      {
+        "name": "Niger",
+        "value": "NE"
+      },
+      {
+        "name": "Nigeria",
+        "value": "NG"
+      },
+      {
+        "name": "Niue",
+        "value": "NU"
+      },
+      {
+        "name": "Norfolk Island",
+        "value": "NF"
+      },
+      {
+        "name": "North Macedonia",
+        "value": "MK"
+      },
+      {
+        "name": "Northern Mariana Islands",
+        "value": "MP"
+      },
+      {
+        "name": "Norway",
+        "value": "NO"
+      },
+      {
+        "name": "Oman",
+        "value": "OM"
+      },
+      {
+        "name": "Pakistan",
+        "value": "PK"
+      },
+      {
+        "name": "Palau Islands",
+        "value": "PW"
+      },
+      {
+        "name": "Panama",
+        "value": "PA"
+      },
+      {
+        "name": "Papua New Guinea",
+        "value": "PG"
+      },
+      {
+        "name": "Paraguay",
+        "value": "PY"
+      },
+      {
+        "name": "Peru",
+        "value": "PE"
+      },
+      {
+        "name": "Philippines",
+        "value": "PH"
+      },
+      {
+        "name": "Poland",
+        "value": "PL"
+      },
+      {
+        "name": "Portugal",
+        "value": "PT"
+      },
+      {
+        "name": "Puerto Rico",
+        "value": "PR"
+      },
+      {
+        "name": "Qatar",
+        "value": "QA"
+      },
+      {
+        "name": "Reunion Island",
+        "value": "RE"
+      },
+      {
+        "name": "Romania",
+        "value": "RO"
+      },
+      {
+        "name": "Russia",
+        "value": "RU"
+      },
+      {
+        "name": "Rwanda",
+        "value": "RW"
+      },
+      {
+        "name": "Samoa (Independent State of)",
+        "value": "WS"
+      },
+      {
+        "name": "Sao Tome and Principe Islands",
+        "value": "ST"
+      },
+      {
+        "name": "Saudi Arabia",
+        "value": "SA"
+      },
+      {
+        "name": "Senegal",
+        "value": "SN"
+      },
+      {
+        "name": "Serbia",
+        "value": "RS"
+      },
+      {
+        "name": "Seychelles Islands",
+        "value": "SC"
+      },
+      {
+        "name": "Sierra Leone",
+        "value": "SL"
+      },
+      {
+        "name": "Singapore",
+        "value": "SG"
+      },
+      {
+        "name": "Sint Maarten",
+        "value": "SX"
+      },
+      {
+        "name": "Slovakia",
+        "value": "SK"
+      },
+      {
+        "name": "Slovenia",
+        "value": "SI"
+      },
+      {
+        "name": "Solomon Islands",
+        "value": "SB"
+      },
+      {
+        "name": "Somalia",
+        "value": "SO"
+      },
+      {
+        "name": "South Africa",
+        "value": "ZA"
+      },
+      {
+        "name": "South Sudan",
+        "value": "SS"
+      },
+      {
+        "name": "Spain",
+        "value": "ES"
+      },
+      {
+        "name": "Sri Lanka",
+        "value": "LK"
+      },
+      {
+        "name": "St. Helena Island",
+        "value": "SH"
+      },
+      {
+        "name": "St. Kitts",
+        "value": "KN"
+      },
+      {
+        "name": "St. Lucia",
+        "value": "LC"
+      },
+      {
+        "name": "St. Pierre and Miquelon",
+        "value": "PM"
+      },
+      {
+        "name": "St. Vincent",
+        "value": "VC"
+      },
+      {
+        "name": "Sudan",
+        "value": "SD"
+      },
+      {
+        "name": "Suriname",
+        "value": "SR"
+      },
+      {
+        "name": "Sweden",
+        "value": "SE"
+      },
+      {
+        "name": "Switzerland",
+        "value": "CH"
+      },
+      {
+        "name": "Syrian Arab Republic",
+        "value": "SY"
+      },
+      {
+        "name": "Taiwan",
+        "value": "TW"
+      },
+      {
+        "name": "Tajikistan",
+        "value": "TJ"
+      },
+      {
+        "name": "Tanzania (United Republic)",
+        "value": "TZ"
+      },
+      {
+        "name": "Thailand",
+        "value": "TH"
+      },
+      {
+        "name": "Timor Leste",
+        "value": "TL"
+      },
+      {
+        "name": "Togo",
+        "value": "TG"
+      },
+      {
+        "name": "Tonga",
+        "value": "TO"
+      },
+      {
+        "name": "Trinidad and Tobago",
+        "value": "TT"
+      },
+      {
+        "name": "Tunisia",
+        "value": "TN"
+      },
+      {
+        "name": "Turkey",
+        "value": "TR"
+      },
+      {
+        "name": "Turkmenistan",
+        "value": "TM"
+      },
+      {
+        "name": "Turks and Caicos Islands",
+        "value": "TC"
+      },
+      {
+        "name": "Tuvalu",
+        "value": "TV"
+      },
+      {
+        "name": "Uganda",
+        "value": "UG"
+      },
+      {
+        "name": "Ukraine",
+        "value": "UA"
+      },
+      {
+        "name": "United Arab Emirates",
+        "value": "AE"
+      },
+      {
+        "name": "United Kingdom",
+        "value": "GB"
+      },
+      {
+        "name": "United States Of America",
+        "value": "US"
+      },
+      {
+        "name": "Uruguay",
+        "value": "UY"
+      },
+      {
+        "name": "Uzbekistan",
+        "value": "UZ"
+      },
+      {
+        "name": "Vanuatu",
+        "value": "VU"
+      },
+      {
+        "name": "Venezuela",
+        "value": "VE"
+      },
+      {
+        "name": "Vietnam",
+        "value": "VN"
+      },
+      {
+        "name": "Virgin Islands-British",
+        "value": "VG"
+      },
+      {
+        "name": "Virgin Islands-United States",
+        "value": "VI"
+      },
+      {
+        "name": "Wallis and Futuna Islands",
+        "value": "WF"
+      },
+      {
+        "name": "WildCard",
+        "value": "**"
+      },
+      {
+        "name": "Yemen Republic",
+        "value": "YE"
+      },
+      {
+        "name": "Zambia",
+        "value": "ZM"
+      },
+      {
+        "name": "Zimbabwe",
+        "value": "ZW"
+      }
+    ]
+  },
+  "CountryExtension": {
+    "dropdown": [
+      {
+        "name": "+1",
+        "value": "+1"
+      },
+      {
+        "name": "+7",
+        "value": "+7"
+      },
+      {
+        "name": "+20",
+        "value": "+20"
+      },
+      {
+        "name": "+27",
+        "value": "+27"
+      },
+      {
+        "name": "+30",
+        "value": "+30"
+      },
+      {
+        "name": "+31",
+        "value": "+31"
+      },
+      {
+        "name": "+32",
+        "value": "+32"
+      },
+      {
+        "name": "+33",
+        "value": "+33"
+      },
+      {
+        "name": "+34",
+        "value": "+34"
+      },
+      {
+        "name": "+36",
+        "value": "+36"
+      },
+      {
+        "name": "+39",
+        "value": "+39"
+      },
+      {
+        "name": "+40",
+        "value": "+40"
+      },
+      {
+        "name": "+41",
+        "value": "+41"
+      },
+      {
+        "name": "+43",
+        "value": "+43"
+      },
+      {
+        "name": "+44",
+        "value": "+44"
+      },
+      {
+        "name": "+45",
+        "value": "+45"
+      },
+      {
+        "name": "+46",
+        "value": "+46"
+      },
+      {
+        "name": "+47",
+        "value": "+47"
+      },
+      {
+        "name": "+48",
+        "value": "+48"
+      },
+      {
+        "name": "+49",
+        "value": "+49"
+      },
+      {
+        "name": "+51",
+        "value": "+51"
+      },
+      {
+        "name": "+52",
+        "value": "+52"
+      },
+      {
+        "name": "+53",
+        "value": "+53"
+      },
+      {
+        "name": "+54",
+        "value": "+54"
+      },
+      {
+        "name": "+55",
+        "value": "+55"
+      },
+      {
+        "name": "+56",
+        "value": "+56"
+      },
+      {
+        "name": "+57",
+        "value": "+57"
+      },
+      {
+        "name": "+58",
+        "value": "+58"
+      },
+      {
+        "name": "+60",
+        "value": "+60"
+      },
+      {
+        "name": "+61",
+        "value": "+61"
+      },
+      {
+        "name": "+62",
+        "value": "+62"
+      },
+      {
+        "name": "+63",
+        "value": "+63"
+      },
+      {
+        "name": "+64",
+        "value": "+64"
+      },
+      {
+        "name": "+65",
+        "value": "+65"
+      },
+      {
+        "name": "+66",
+        "value": "+66"
+      },
+      {
+        "name": "+81",
+        "value": "+81"
+      },
+      {
+        "name": "+82",
+        "value": "+82"
+      },
+      {
+        "name": "+84",
+        "value": "+84"
+      },
+      {
+        "name": "+86",
+        "value": "+86"
+      },
+      {
+        "name": "+90",
+        "value": "+90"
+      },
+      {
+        "name": "+91",
+        "value": "+91"
+      },
+      {
+        "name": "+92",
+        "value": "+92"
+      },
+      {
+        "name": "+93",
+        "value": "+93"
+      },
+      {
+        "name": "+94",
+        "value": "+94"
+      },
+      {
+        "name": "+95",
+        "value": "+95"
+      },
+      {
+        "name": "+98",
+        "value": "+98"
+      },
+      {
+        "name": "+211",
+        "value": "+211"
+      },
+      {
+        "name": "+212",
+        "value": "+212"
+      },
+      {
+        "name": "+213",
+        "value": "+213"
+      },
+      {
+        "name": "+216",
+        "value": "+216"
+      },
+      {
+        "name": "+218",
+        "value": "+218"
+      },
+      {
+        "name": "+220",
+        "value": "+220"
+      },
+      {
+        "name": "+221",
+        "value": "+221"
+      },
+      {
+        "name": "+222",
+        "value": "+222"
+      },
+      {
+        "name": "+223",
+        "value": "+223"
+      },
+      {
+        "name": "+224",
+        "value": "+224"
+      },
+      {
+        "name": "+225",
+        "value": "+225"
+      },
+      {
+        "name": "+226",
+        "value": "+226"
+      },
+      {
+        "name": "+227",
+        "value": "+227"
+      },
+      {
+        "name": "+228",
+        "value": "+228"
+      },
+      {
+        "name": "+229",
+        "value": "+229"
+      },
+      {
+        "name": "+230",
+        "value": "+230"
+      },
+      {
+        "name": "+231",
+        "value": "+231"
+      },
+      {
+        "name": "+232",
+        "value": "+232"
+      },
+      {
+        "name": "+233",
+        "value": "+233"
+      },
+      {
+        "name": "+234",
+        "value": "+234"
+      },
+      {
+        "name": "+235",
+        "value": "+235"
+      },
+      {
+        "name": "+236",
+        "value": "+236"
+      },
+      {
+        "name": "+237",
+        "value": "+237"
+      },
+      {
+        "name": "+238",
+        "value": "+238"
+      },
+      {
+        "name": "+239",
+        "value": "+239"
+      },
+      {
+        "name": "+240",
+        "value": "+240"
+      },
+      {
+        "name": "+241",
+        "value": "+241"
+      },
+      {
+        "name": "+242",
+        "value": "+242"
+      },
+      {
+        "name": "+243",
+        "value": "+243"
+      },
+      {
+        "name": "+244",
+        "value": "+244"
+      },
+      {
+        "name": "+245",
+        "value": "+245"
+      },
+      {
+        "name": "+248",
+        "value": "+248"
+      },
+      {
+        "name": "+249",
+        "value": "+249"
+      },
+      {
+        "name": "+250",
+        "value": "+250"
+      },
+      {
+        "name": "+251",
+        "value": "+251"
+      },
+      {
+        "name": "+252",
+        "value": "+252"
+      },
+      {
+        "name": "+253",
+        "value": "+253"
+      },
+      {
+        "name": "+254",
+        "value": "+254"
+      },
+      {
+        "name": "+255",
+        "value": "+255"
+      },
+      {
+        "name": "+256",
+        "value": "+256"
+      },
+      {
+        "name": "+257",
+        "value": "+257"
+      },
+      {
+        "name": "+258",
+        "value": "+258"
+      },
+      {
+        "name": "+260",
+        "value": "+260"
+      },
+      {
+        "name": "+261",
+        "value": "+261"
+      },
+      {
+        "name": "+262",
+        "value": "+262"
+      },
+      {
+        "name": "+263",
+        "value": "+263"
+      },
+      {
+        "name": "+264",
+        "value": "+264"
+      },
+      {
+        "name": "+265",
+        "value": "+265"
+      },
+      {
+        "name": "+266",
+        "value": "+266"
+      },
+      {
+        "name": "+267",
+        "value": "+267"
+      },
+      {
+        "name": "+268",
+        "value": "+268"
+      },
+      {
+        "name": "+269",
+        "value": "+269"
+      },
+      {
+        "name": "+290",
+        "value": "+290"
+      },
+      {
+        "name": "+291",
+        "value": "+291"
+      },
+      {
+        "name": "+297",
+        "value": "+297"
+      },
+      {
+        "name": "+298",
+        "value": "+298"
+      },
+      {
+        "name": "+299",
+        "value": "+299"
+      },
+      {
+        "name": "+350",
+        "value": "+350"
+      },
+      {
+        "name": "+351",
+        "value": "+351"
+      },
+      {
+        "name": "+352",
+        "value": "+352"
+      },
+      {
+        "name": "+353",
+        "value": "+353"
+      },
+      {
+        "name": "+354",
+        "value": "+354"
+      },
+      {
+        "name": "+355",
+        "value": "+355"
+      },
+      {
+        "name": "+356",
+        "value": "+356"
+      },
+      {
+        "name": "+357",
+        "value": "+357"
+      },
+      {
+        "name": "+358",
+        "value": "+358"
+      },
+      {
+        "name": "+359",
+        "value": "+359"
+      },
+      {
+        "name": "+370",
+        "value": "+370"
+      },
+      {
+        "name": "+371",
+        "value": "+371"
+      },
+      {
+        "name": "+372",
+        "value": "+372"
+      },
+      {
+        "name": "+373",
+        "value": "+373"
+      },
+      {
+        "name": "+374",
+        "value": "+374"
+      },
+      {
+        "name": "+375",
+        "value": "+375"
+      },
+      {
+        "name": "+377",
+        "value": "+377"
+      },
+      {
+        "name": "+380",
+        "value": "+380"
+      },
+      {
+        "name": "+381",
+        "value": "+381"
+      },
+      {
+        "name": "+382",
+        "value": "+382"
+      },
+      {
+        "name": "+385",
+        "value": "+385"
+      },
+      {
+        "name": "+386",
+        "value": "+386"
+      },
+      {
+        "name": "+387",
+        "value": "+387"
+      },
+      {
+        "name": "+389",
+        "value": "+389"
+      },
+      {
+        "name": "+420",
+        "value": "+420"
+      },
+      {
+        "name": "+421",
+        "value": "+421"
+      },
+      {
+        "name": "+500",
+        "value": "+500"
+      },
+      {
+        "name": "+501",
+        "value": "+501"
+      },
+      {
+        "name": "+502",
+        "value": "+502"
+      },
+      {
+        "name": "+503",
+        "value": "+503"
+      },
+      {
+        "name": "+504",
+        "value": "+504"
+      },
+      {
+        "name": "+505",
+        "value": "+505"
+      },
+      {
+        "name": "+506",
+        "value": "+506"
+      },
+      {
+        "name": "+507",
+        "value": "+507"
+      },
+      {
+        "name": "+508",
+        "value": "+508"
+      },
+      {
+        "name": "+509",
+        "value": "+509"
+      },
+      {
+        "name": "+590",
+        "value": "+590"
+      },
+      {
+        "name": "+591",
+        "value": "+591"
+      },
+      {
+        "name": "+592",
+        "value": "+592"
+      },
+      {
+        "name": "+593",
+        "value": "+593"
+      },
+      {
+        "name": "+594",
+        "value": "+594"
+      },
+      {
+        "name": "+595",
+        "value": "+595"
+      },
+      {
+        "name": "+596",
+        "value": "+596"
+      },
+      {
+        "name": "+597",
+        "value": "+597"
+      },
+      {
+        "name": "+598",
+        "value": "+598"
+      },
+      {
+        "name": "+599",
+        "value": "+599"
+      },
+      {
+        "name": "+670",
+        "value": "+670"
+      },
+      {
+        "name": "+672",
+        "value": "+672"
+      },
+      {
+        "name": "+673",
+        "value": "+673"
+      },
+      {
+        "name": "+674",
+        "value": "+674"
+      },
+      {
+        "name": "+675",
+        "value": "+675"
+      },
+      {
+        "name": "+676",
+        "value": "+676"
+      },
+      {
+        "name": "+677",
+        "value": "+677"
+      },
+      {
+        "name": "+678",
+        "value": "+678"
+      },
+      {
+        "name": "+679",
+        "value": "+679"
+      },
+      {
+        "name": "+680",
+        "value": "+680"
+      },
+      {
+        "name": "+681",
+        "value": "+681"
+      },
+      {
+        "name": "+682",
+        "value": "+682"
+      },
+      {
+        "name": "+683",
+        "value": "+683"
+      },
+      {
+        "name": "+685",
+        "value": "+685"
+      },
+      {
+        "name": "+686",
+        "value": "+686"
+      },
+      {
+        "name": "+687",
+        "value": "+687"
+      },
+      {
+        "name": "+688",
+        "value": "+688"
+      },
+      {
+        "name": "+689",
+        "value": "+689"
+      },
+      {
+        "name": "+691",
+        "value": "+691"
+      },
+      {
+        "name": "+692",
+        "value": "+692"
+      },
+      {
+        "name": "+850",
+        "value": "+850"
+      },
+      {
+        "name": "+852",
+        "value": "+852"
+      },
+      {
+        "name": "+853",
+        "value": "+853"
+      },
+      {
+        "name": "+855",
+        "value": "+855"
+      },
+      {
+        "name": "+856",
+        "value": "+856"
+      },
+      {
+        "name": "+880",
+        "value": "+880"
+      },
+      {
+        "name": "+886",
+        "value": "+886"
+      },
+      {
+        "name": "+960",
+        "value": "+960"
+      },
+      {
+        "name": "+961",
+        "value": "+961"
+      },
+      {
+        "name": "+962",
+        "value": "+962"
+      },
+      {
+        "name": "+963",
+        "value": "+963"
+      },
+      {
+        "name": "+964",
+        "value": "+964"
+      },
+      {
+        "name": "+965",
+        "value": "+965"
+      },
+      {
+        "name": "+966",
+        "value": "+966"
+      },
+      {
+        "name": "+967",
+        "value": "+967"
+      },
+      {
+        "name": "+968",
+        "value": "+968"
+      },
+      {
+        "name": "+971",
+        "value": "+971"
+      },
+      {
+        "name": "+972",
+        "value": "+972"
+      },
+      {
+        "name": "+973",
+        "value": "+973"
+      },
+      {
+        "name": "+974",
+        "value": "+974"
+      },
+      {
+        "name": "+975",
+        "value": "+975"
+      },
+      {
+        "name": "+976",
+        "value": "+976"
+      },
+      {
+        "name": "+977",
+        "value": "+977"
+      },
+      {
+        "name": "+992",
+        "value": "+992"
+      },
+      {
+        "name": "+993",
+        "value": "+993"
+      },
+      {
+        "name": "+994",
+        "value": "+994"
+      },
+      {
+        "name": "+995",
+        "value": "+995"
+      },
+      {
+        "name": "+996",
+        "value": "+996"
+      },
+      {
+        "name": "+998",
+        "value": "+998"
+      }
+    ]
+  }
+}

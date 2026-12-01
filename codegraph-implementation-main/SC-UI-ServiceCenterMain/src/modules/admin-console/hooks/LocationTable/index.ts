@@ -1,0 +1,1 @@
+export { useLocationTableData } from './useLocationTableData';

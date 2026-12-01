@@ -1,0 +1,113 @@
+
+
+name: Increment two deployment
+on:
+    schedule:
+        # - cron : '0 16 * * *'
+        - cron : '30 17 * * *'
+        - cron : '0 11 * * *'
+    
+    workflow_dispatch:
+env:
+  # REPO_NAME: SC-UI-ServiceCenterMain
+  REPO_NAME: app-test-finnair-fra-frontend
+  DIRECTORY : build/standalone
+  # SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+  # SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+
+
+jobs:
+
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: increament-two
+ 
+    
+      - name: Set up Node.js version
+        uses: actions/setup-node@v3
+        with:
+          node-version: '22.x'
+              
+      - name: npm install, build, and test
+        run: |
+          npm install --legacy-peer-deps
+          npm run build
+          mkdir -p build/standalone
+          cp -r .next/standalone/* build/standalone/
+          cp -r .next build/standalone/.next/
+          cp -r public build/standalone/
+    
+    
+ 
+      - name: Zip artifact for deployment
+        run: |
+            zip ${{ env.REPO_NAME }}.zip ./* -r -x "node_modules/*"
+            ls
+    
+    
+      - name: Upload artifact for deployment job
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{github.event.repository.name}}
+          path: ${{ env.REPO_NAME }}.zip
+    
+      # Cleanup steps for build job
+      - name: Cleanup build artifacts
+        if: always()
+        run: |
+          rm -f ${{ env.REPO_NAME }}.zip
+          rm -rf ./build/standalone 2>/dev/null || true
+          rm -rf ./build/static 2>/dev/null || true
+          echo "Build job cleanup completed"
+
+# Deploy to DEV Environment
+  deploy-DEV:
+    needs : build
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read 
+    
+    steps:
+      - name: Extract Project name from repo name 
+        id: project
+        run: |
+          echo "name=ServiceCenter-UI" >> $GITHUB_OUTPUT
+
+      - name: Download artifact from build job
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{github.event.repository.name}}
+    
+      - name: Unzip artifact for deployment
+        run: unzip -o ${{ env.REPO_NAME }}.zip -d $GITHUB_WORKSPACE
+    
+      - name: Login to Azure using OIDC
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+    
+      - name: "Deploy to Azure Web App"
+        id: deploy-to-webapp
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: "${{steps.project.outputs.name}}"
+          slot-name: "Production"
+          package: ./build/standalone
+
+
+          
+      - name: Cleanup deployment artifacts
+        if: always()
+        run: |
+          rm -f ${{ env.REPO_NAME }}.zip
+          rm -rf $GITHUB_WORKSPACE/* 2>/dev/null || true
+          echo "Deployment artifacts cleanup completed"

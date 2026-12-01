@@ -1,0 +1,1 @@
+export { FlightPriceData } from './FlightPriceData';

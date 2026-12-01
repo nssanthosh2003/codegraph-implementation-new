@@ -1,0 +1,1 @@
+export { RolePermissionsService } from './rolePermissionsService';
