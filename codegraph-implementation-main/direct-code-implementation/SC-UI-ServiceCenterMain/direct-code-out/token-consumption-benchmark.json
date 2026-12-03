@@ -6,7 +6,9 @@
     "total_files_tested": 10,
     "total_source_characters": 36273,
     "model_family": "Azure OpenAI (cl100k_base / GPT-4o / GPT-4 Turbo compatible)",
-    "description": "Comparative token consumption, node generation, and output evaluation across Direct Code, Graphify, and ts-morph approaches on 10 identical input files."
+    "description": "Comparative token consumption, node generation, and output evaluation across Direct Code, Graphify, and ts-morph approaches on 10 identical input files.",
+    "last_verified_at": "2026-12-03T06:46:01.481748+00:00",
+    "graphify_enterprise_phases": "Phases 1-23 active"
   },
   "overall_comparison": {
     "direct_code": {
@@ -47,6 +49,20 @@
       "graph_node_tokens": 13589,
       "flow_generation_supported": true,
       "efficiency_rating": "Least efficient: +15.5% completion cost penalty, heavy AST node bloat (2.7x larger)"
+    },
+    "codegraphcontext": {
+      "approach_name": "CodeGraphContext (.github/context markdown augmentation)",
+      "files_processed": 10,
+      "prompt_tokens": 92885,
+      "context_overhead_tokens": 84550,
+      "completion_tokens": 3245,
+      "flow_prompt_tokens": 0,
+      "flow_completion_tokens": 0,
+      "total_tokens": 96130,
+      "graph_nodes_extracted": 0,
+      "graph_node_tokens": 0,
+      "flow_generation_supported": false,
+      "efficiency_rating": "High prompt overhead (+84,548 context tokens across 10 files) due to static .context.md injection"
     }
   },
   "files_benchmark": [
@@ -72,7 +88,9 @@
       "graph_tokens": {
         "graphify": 191,
         "ts_morph": 195
-      }
+      },
+      "context_overhead_tokens": 9450,
+      "prompt_tokens_with_context": 9694
     },
     {
       "id": 2,
@@ -96,7 +114,9 @@
       "graph_tokens": {
         "graphify": 376,
         "ts_morph": 1661
-      }
+      },
+      "context_overhead_tokens": 9450,
+      "prompt_tokens_with_context": 10345
     },
     {
       "id": 3,
@@ -120,7 +140,9 @@
       "graph_tokens": {
         "graphify": 887,
         "ts_morph": 5917
-      }
+      },
+      "context_overhead_tokens": 9450,
+      "prompt_tokens_with_context": 12366
     },
     {
       "id": 4,
@@ -144,7 +166,9 @@
       "graph_tokens": {
         "graphify": 205,
         "ts_morph": 700
-      }
+      },
+      "context_overhead_tokens": 9450,
+      "prompt_tokens_with_context": 10132
     },
     {
       "id": 5,
@@ -168,7 +192,9 @@
       "graph_tokens": {
         "graphify": 173,
         "ts_morph": 179
-      }
+      },
+      "context_overhead_tokens": 10251,
+      "prompt_tokens_with_context": 10395
     },
     {
       "id": 6,
@@ -192,7 +218,9 @@
       "graph_tokens": {
         "graphify": 175,
         "ts_morph": 3230
-      }
+      },
+      "context_overhead_tokens": 10251,
+      "prompt_tokens_with_context": 12077
     },
     {
       "id": 7,
@@ -216,7 +244,9 @@
       "graph_tokens": {
         "graphify": 178,
         "ts_morph": 99
-      }
+      },
+      "context_overhead_tokens": 6562,
+      "prompt_tokens_with_context": 6713
     },
     {
       "id": 8,
@@ -240,7 +270,9 @@
       "graph_tokens": {
         "graphify": 1711,
         "ts_morph": 113
-      }
+      },
+      "context_overhead_tokens": 6562,
+      "prompt_tokens_with_context": 7070
     },
     {
       "id": 9,
@@ -264,7 +296,9 @@
       "graph_tokens": {
         "graphify": 470,
         "ts_morph": 1391
-      }
+      },
+      "context_overhead_tokens": 6562,
+      "prompt_tokens_with_context": 7243
     },
     {
       "id": 10,
@@ -288,7 +322,9 @@
       "graph_tokens": {
         "graphify": 671,
         "ts_morph": 104
-      }
+      },
+      "context_overhead_tokens": 6562,
+      "prompt_tokens_with_context": 6850
     }
   ]
 }

@@ -6,7 +6,9 @@
     "total_files_tested": 10,
     "total_source_characters": 36273,
     "model_family": "Azure OpenAI (cl100k_base / GPT-4o / GPT-4 Turbo compatible)",
-    "description": "Comparative token consumption, node generation, and output evaluation across Direct Code, Graphify, and ts-morph approaches on 10 identical input files."
+    "description": "Comparative token consumption, node generation, and output evaluation across Direct Code, Graphify, and ts-morph approaches on 10 identical input files.",
+    "last_verified_at": "2026-12-03T06:46:01.481748+00:00",
+    "graphify_enterprise_phases": "Phases 1-23 active"
   },
   "overall_comparison": {
     "direct_code": {
