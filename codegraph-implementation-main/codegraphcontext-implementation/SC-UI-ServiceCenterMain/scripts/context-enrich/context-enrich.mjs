@@ -38,7 +38,11 @@ const contextDir = join(root, '.github', 'context')
 const outDir = join(root, 'context-out')
 const semanticPath = join(outDir, 'semantic.json')
 const tokenPath = join(outDir, 'token-usage.json')
-const envPath = join(root, 'scripts', 'context-enrich', '.env.context')
+const localEnvPath = join(root, 'scripts', 'context-enrich', '.env.context')
+const sharedEnvPath = resolve(root, '..', '..', '.env.codegraph')
+const envPath = process.env.CODEGRAPH_ENV_PATH
+  ? resolve(process.env.CODEGRAPH_ENV_PATH)
+  : existsSync(sharedEnvPath) ? sharedEnvPath : localEnvPath
 
 mkdirSync(outDir, { recursive: true })
 
@@ -62,6 +66,9 @@ const flags = Object.fromEntries(
 
 const limit = Number(flags.limit ?? Infinity)
 const filter = typeof flags.filter === 'string' ? flags.filter : ''
+const manifestFiles = typeof flags.manifest === 'string'
+  ? new Set(JSON.parse(readFileSync(resolve(flags.manifest), 'utf8')).files)
+  : null
 const dryRun = Boolean(flags['dry-run'])
 const MAX_CHARS = 24000
 
@@ -201,6 +208,7 @@ const store = existsSync(semanticPath)
 
 const candidates = walk(srcDir)
   .filter(f => !filter || f.includes(filter))
+  .filter(f => !manifestFiles || manifestFiles.has(f))
   .sort()
   .slice(0, limit)
 

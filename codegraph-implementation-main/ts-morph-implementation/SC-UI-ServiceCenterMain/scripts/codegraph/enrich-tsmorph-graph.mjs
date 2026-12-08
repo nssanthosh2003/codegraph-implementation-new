@@ -42,12 +42,16 @@ const tokenPath = join(
   'token-usage.json'
 )
 
-const envPath = join(
+const localEnvPath = join(
   root,
   'scripts',
   'codegraph',
   '.env.codegraph'
 )
+const sharedEnvPath = resolve(root, '..', '..', '.env.codegraph')
+const envPath = process.env.CODEGRAPH_ENV_PATH
+  ? resolve(process.env.CODEGRAPH_ENV_PATH)
+  : existsSync(sharedEnvPath) ? sharedEnvPath : localEnvPath
 
 
 // ==================================================
@@ -93,8 +97,17 @@ const filter =
     ? flags.filter
     : ''
 
+const manifestFiles =
+  typeof flags.manifest === 'string'
+    ? new Set(JSON.parse(readFileSync(resolve(flags.manifest), 'utf8')).files)
+    : null
+
 const dryRun = Boolean(
   flags['dry-run']
+)
+
+const force = Boolean(
+  flags.force
 )
 
 const buildFlows = Boolean(
@@ -605,7 +618,9 @@ const codeFiles = [
 
     !file.endsWith('.css.ts') &&
 
-    file.includes(filter)
+    file.includes(filter) &&
+
+    (!manifestFiles || manifestFiles.has(file))
   )
 
   .sort()
@@ -643,6 +658,7 @@ async function enrichFiles() {
     // been described and has not changed.
 
     if (
+      !force &&
       store.files[file]?.hash ===
       currentHash
     ) {

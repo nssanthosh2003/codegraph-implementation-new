@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "approach": "direct_code",
+  "graph_kind": "semantic-file-summary",
+  "generated_at": "2026-12-08T09:44:39.112494+00:00",
+  "input_files": [
+    "src/app/[locale]/(primebooking)/page.tsx",
+    "src/app/[locale]/Refund/component/AmountPopup.tsx",
+    "src/app/[locale]/Refund/component/RefundedDataTable.tsx",
+    "src/app/[locale]/Refund/component/collabsiblecard.tsx",
+    "src/app/[locale]/Refund/component/passengerCard.tsx",
+    "src/app/[locale]/Refund/constantvalues.ts",
+    "src/app/[locale]/Refund/page.tsx",
+    "src/app/[locale]/Refund/types/cancelAndRefund.type.ts",
+    "src/app/[locale]/Refund/types/refund.type.ts",
+    "src/app/[locale]/Refund/utils/refundMapper.ts"
+  ],
+  "statistics": {
+    "files": 10,
+    "nodes": 10,
+    "edges": 0
+  },
+  "nodes": [
+    {
+      "id": "src/app/[locale]/(primebooking)/page.tsx",
+      "source_file": "src/app/[locale]/(primebooking)/page.tsx",
+      "node_type": "file_summary",
+      "hash": "2e651c82e35dce44ab984125a438d8ac64dfa3f4",
+      "summary": "This file defines the main page of a flight-booking UI, dynamically rendering different modules based on user permissions and roles."
+    },
+    {
+      "id": "src/app/[locale]/Refund/component/AmountPopup.tsx",
+      "source_file": "src/app/[locale]/Refund/component/AmountPopup.tsx",
+      "node_type": "file_summary",
+      "hash": "373b4ab23ceaaa795fdbe0a61346c1d69a0cb354",
+      "summary": "This file defines a React component that displays a popup with detailed fare and tax information when triggered, and allows users to toggle or close the popup."
+    },
+    {
+      "id": "src/app/[locale]/Refund/component/RefundedDataTable.tsx",
+      "source_file": "src/app/[locale]/Refund/component/RefundedDataTable.tsx",
+      "node_type": "file_summary",
+      "hash": "8d8982cf05afd5c1360c36ec39b7a475665a72e5",
+      "summary": "The file defines a React component that renders a table displaying refund data for passengers, including payment details, amounts, and statuses, with collapsible cards for each passenger's information."
+    },
+    {
+      "id": "src/app/[locale]/Refund/component/collabsiblecard.tsx",
+      "source_file": "src/app/[locale]/Refund/component/collabsiblecard.tsx",
+      "node_type": "file_summary",
+      "hash": "273ac227b6f11399437dc2e5a9fb1c8453bdad1f",
+      "summary": "This file defines a reusable collapsible card component that toggles between open and closed states, displaying dynamic content based on its props."
+    },
+    {
+      "id": "src/app/[locale]/Refund/component/passengerCard.tsx",
+      "source_file": "src/app/[locale]/Refund/component/passengerCard.tsx",
+      "node_type": "file_summary",
+      "hash": "07c693fc79645cfcf521c7e42749bd6e76bbbe73",
+      "summary": "This file defines a React component that renders a styled card displaying headers for refund-related information."
+    },
+    {
+      "id": "src/app/[locale]/Refund/constantvalues.ts",
+      "source_file": "src/app/[locale]/Refund/constantvalues.ts",
+      "node_type": "file_summary",
+      "hash": "384fd6e7ea5be84227d7a42ce45feea38341eef9",
+      "summary": "Defines and exports a constant object containing formatted text labels for ticket-related statuses."
+    },
+    {
+      "id": "src/app/[locale]/Refund/page.tsx",
+      "source_file": "src/app/[locale]/Refund/page.tsx",
+      "node_type": "file_summary",
+      "hash": "38dc87c5ea4f38dfc31fec9d1084fc1828e65dbb",
+      "summary": "This file renders a refund data table component at runtime."
+    },
+    {
+      "id": "src/app/[locale]/Refund/types/cancelAndRefund.type.ts",
+      "source_file": "src/app/[locale]/Refund/types/cancelAndRefund.type.ts",
+      "node_type": "file_summary",
+      "hash": "cadb6b3137631461b35a5f40d302013e6486f1ae",
+      "summary": "Defines TypeScript interfaces for the structure of a JSON object related to canceling and refunding flight bookings."
+    },
+    {
+      "id": "src/app/[locale]/Refund/types/refund.type.ts",
+      "source_file": "src/app/[locale]/Refund/types/refund.type.ts",
+      "node_type": "file_summary",
+      "hash": "a2e631200191f0e38ea62fdc4cc76f3ee3d7cea5",
+      "summary": "Defines TypeScript interfaces for refund-related data structures used in the flight-booking UI."
+    },
+    {
+      "id": "src/app/[locale]/Refund/utils/refundMapper.ts",
+      "source_file": "src/app/[locale]/Refund/utils/refundMapper.ts",
+      "node_type": "file_summary",
+      "hash": "df9e0a7ecb10e74db0c081069c74cb7e90ad3519",
+      "summary": "This file maps raw refund-related data into a structured format for passengers and their services, preparing it for use in the UI or other parts of the application."
+    }
+  ],
+  "edges": []
+}

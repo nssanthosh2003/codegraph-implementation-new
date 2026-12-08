@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "approach": "codegraphcontext",
+  "graph_kind": "semantic-file-summary",
+  "generated_at": "2026-12-08T09:44:39.118316+00:00",
+  "input_files": [
+    "src/app/[locale]/(primebooking)/page.tsx",
+    "src/app/[locale]/Refund/component/AmountPopup.tsx",
+    "src/app/[locale]/Refund/component/RefundedDataTable.tsx",
+    "src/app/[locale]/Refund/component/collabsiblecard.tsx",
+    "src/app/[locale]/Refund/component/passengerCard.tsx",
+    "src/app/[locale]/Refund/constantvalues.ts",
+    "src/app/[locale]/Refund/page.tsx",
+    "src/app/[locale]/Refund/types/cancelAndRefund.type.ts",
+    "src/app/[locale]/Refund/types/refund.type.ts",
+    "src/app/[locale]/Refund/utils/refundMapper.ts"
+  ],
+  "statistics": {
+    "files": 10,
+    "nodes": 10,
+    "edges": 0
+  },
+  "nodes": [
+    {
+      "id": "src/app/[locale]/(primebooking)/page.tsx",
+      "source_file": "src/app/[locale]/(primebooking)/page.tsx",
+      "node_type": "file_summary",
+      "hash": "2e651c82e35dce44ab984125a438d8ac64dfa3f4",
+      "summary": "The file dynamically renders the appropriate booking module (Create Order or Manage Order) based on user permissions and session data, or displays an Access Denied message if no modules are accessible."
+    },
+    {
+      "id": "src/app/[locale]/Refund/component/AmountPopup.tsx",
+      "source_file": "src/app/[locale]/Refund/component/AmountPopup.tsx",
+      "node_type": "file_summary",
+      "hash": "373b4ab23ceaaa795fdbe0a61346c1d69a0cb354",
+      "summary": "The `AmountPopup` component displays a popup with detailed fare breakdown, including base fare, taxes, and total amount, triggered by user interaction."
+    },
+    {
+      "id": "src/app/[locale]/Refund/component/RefundedDataTable.tsx",
+      "source_file": "src/app/[locale]/Refund/component/RefundedDataTable.tsx",
+      "node_type": "file_summary",
+      "hash": "8d8982cf05afd5c1360c36ec39b7a475665a72e5",
+      "summary": "The `RefundedDataTable` component dynamically renders a table displaying refund details for passengers, including amounts paid, penalties, refunds, and statuses, with collapsible cards for each passenger and interactive popups for detailed amounts."
+    },
+    {
+      "id": "src/app/[locale]/Refund/component/collabsiblecard.tsx",
+      "source_file": "src/app/[locale]/Refund/component/collabsiblecard.tsx",
+      "node_type": "file_summary",
+      "hash": "273ac227b6f11399437dc2e5a9fb1c8453bdad1f",
+      "summary": "This file defines a reusable collapsible card component that can toggle between open and closed states, display dynamic content, and handle various visual and functional configurations based on props."
+    },
+    {
+      "id": "src/app/[locale]/Refund/component/passengerCard.tsx",
+      "source_file": "src/app/[locale]/Refund/component/passengerCard.tsx",
+      "node_type": "file_summary",
+      "hash": "07c693fc79645cfcf521c7e42749bd6e76bbbe73",
+      "summary": "The PassengerCard component renders a styled card layout for displaying refund-related information such as documents, amounts, penalties, and refunds."
+    },
+    {
+      "id": "src/app/[locale]/Refund/constantvalues.ts",
+      "source_file": "src/app/[locale]/Refund/constantvalues.ts",
+      "node_type": "file_summary",
+      "hash": "384fd6e7ea5be84227d7a42ce45feea38341eef9",
+      "summary": "This file defines constant values for formatted text labels related to refund statuses and ticket types."
+    },
+    {
+      "id": "src/app/[locale]/Refund/page.tsx",
+      "source_file": "src/app/[locale]/Refund/page.tsx",
+      "node_type": "file_summary",
+      "hash": "38dc87c5ea4f38dfc31fec9d1084fc1828e65dbb",
+      "summary": "This file renders a page that displays refunded data using the RefundedDataTable component."
+    },
+    {
+      "id": "src/app/[locale]/Refund/types/cancelAndRefund.type.ts",
+      "source_file": "src/app/[locale]/Refund/types/cancelAndRefund.type.ts",
+      "node_type": "file_summary",
+      "hash": "cadb6b3137631461b35a5f40d302013e6486f1ae",
+      "summary": "Defines TypeScript interfaces for the structure of cancel and refund data used in the flight booking system."
+    },
+    {
+      "id": "src/app/[locale]/Refund/types/refund.type.ts",
+      "source_file": "src/app/[locale]/Refund/types/refund.type.ts",
+      "node_type": "file_summary",
+      "hash": "a2e631200191f0e38ea62fdc4cc76f3ee3d7cea5",
+      "summary": "Defines TypeScript interfaces for refund-related data structures, including passengers, taxes, payment methods, amounts, services, and refunds."
+    },
+    {
+      "id": "src/app/[locale]/Refund/utils/refundMapper.ts",
+      "source_file": "src/app/[locale]/Refund/utils/refundMapper.ts",
+      "node_type": "file_summary",
+      "hash": "df9e0a7ecb10e74db0c081069c74cb7e90ad3519",
+      "summary": "The file defines utility functions to map refund-related data, including passengers, services, and amounts, from mock data and refund eligibility responses into structured formats for use in the application."
+    }
+  ],
+  "edges": []
+}

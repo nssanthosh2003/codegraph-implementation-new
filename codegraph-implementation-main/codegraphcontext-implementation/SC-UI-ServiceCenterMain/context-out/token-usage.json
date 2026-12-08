@@ -1,16 +1,13 @@
 {
   "approach": "codegraphcontext-with-llm",
-  "started_at": "2026-12-01T05:53:04.298935+00:00",
-  "completed_at": "2026-12-01T05:53:04.298979+00:00",
-  "duration_ms": 0,
+  "started_at": "2026-12-08T05:12:41.818Z",
+  "completed_at": "2026-12-08T05:13:12.856Z",
+  "duration_ms": 30732,
   "requests": 10,
-  "prompt_tokens": 92885,
-  "context_overhead_tokens": 84550,
-  "completion_tokens": 3245,
-  "total_tokens": 96130,
-  "input_characters": 36273,
+  "prompt_tokens": 94760,
+  "completion_tokens": 2867,
+  "total_tokens": 97627,
   "files_processed": 10,
   "files_skipped_unchanged": 0,
-  "files_failed": 0,
-  "note": "Prompt & context overhead tokens measured via tiktoken (cl100k_base); completion tokens estimated from Direct/Graphify baseline."
+  "files_failed": 0
 }

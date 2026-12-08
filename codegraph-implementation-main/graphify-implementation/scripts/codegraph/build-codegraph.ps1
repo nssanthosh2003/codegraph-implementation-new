@@ -7,10 +7,12 @@ param(
 
 $ErrorActionPreference = "Stop"
 $venv = Join-Path $RepoPath ".graphify-venv"
+$graphify = Join-Path $venv "Scripts\graphify.exe"
 
-if (-not (Test-Path $venv)) { python -m venv $venv }
-& "$venv\Scripts\python.exe" -m pip install -q "graphifyy==$GraphifyVersion"
-$graphify = "$venv\Scripts\graphify.exe"
+if (-not (Test-Path $graphify)) {
+    if (-not (Test-Path $venv)) { python -m venv $venv }
+    & "$venv\Scripts\python.exe" -m pip install -q "graphifyy==$GraphifyVersion"
+}
 
 Push-Location $RepoPath
 try {

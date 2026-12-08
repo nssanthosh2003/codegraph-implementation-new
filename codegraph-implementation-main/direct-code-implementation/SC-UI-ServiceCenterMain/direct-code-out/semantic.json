@@ -5,48 +5,54 @@
     "src/app/[locale]/Refund/component/AmountPopup.tsx": {
       "hash": "373b4ab23ceaaa795fdbe0a61346c1d69a0cb354",
       "truncated": false,
-      "summary": "This file defines a React component that displays a popup with detailed pricing information for a service, including base fare, taxes, and total amount, and allows toggling and closing the popup.",
-      "business_function": "Provides users with detailed pricing breakdowns for services in a flight booking refund interface.",
+      "summary": "This file defines a React component that displays a popup with detailed fare and tax information when triggered, and allows users to toggle or close the popup.",
+      "business_function": "Supports the user in viewing detailed refund-related fare and tax breakdowns for a specific service in a flight booking UI.",
       "responsibilities": [
-        "Render a popup with pricing details when triggered.",
-        "Calculate and format the total amount based on base fare and taxes.",
-        "Position the popup dynamically based on the trigger element's location.",
-        "Handle user interactions for toggling and closing the popup."
+        "Render a clickable trigger element for the popup.",
+        "Calculate and format fare and tax amounts.",
+        "Display a popup with detailed fare and tax breakdowns when triggered.",
+        "Handle popup positioning dynamically based on the trigger element's location.",
+        "Provide functionality to toggle or close the popup."
       ],
       "inputs": [
-        "amount (object with baseFare and taxes)",
-        "currencyCode (string)",
-        "serviceType (string)",
-        "serviceTypeId (string)",
-        "popupKey (string)",
-        "totalLabel (optional string)",
-        "activePopup (string or null)",
-        "onToggle (function to handle popup toggle)",
-        "onClose (function to handle popup close)",
-        "children (ReactNode for trigger element content)"
+        "amount (object containing baseFare and taxes)",
+        "currencyCode (string for currency formatting)",
+        "serviceType (string describing the service)",
+        "serviceTypeId (string identifier for the service)",
+        "popupKey (string key to identify the popup)",
+        "totalLabel (optional string for total amount label)",
+        "activePopup (string or null indicating the currently active popup)",
+        "onToggle (function to handle popup toggle events)",
+        "onClose (function to handle popup close events)",
+        "children (ReactNode for the trigger element content)"
       ],
       "outputs_and_side_effects": [
-        "Renders a popup with pricing details when active.",
-        "Calculates and formats monetary values for display.",
-        "Updates popup position dynamically using CSS styles.",
-        "Triggers callback functions for toggling and closing the popup."
+        "Renders a clickable trigger element.",
+        "Renders a popup with fare and tax details when active.",
+        "Calculates and formats fare and tax amounts.",
+        "Updates popup positioning dynamically using state.",
+        "Calls onToggle and onClose functions based on user interactions."
       ],
       "key_symbols": [
         {
           "name": "AmountPopup",
-          "does": "Defines the main component that renders the popup and handles its behavior."
+          "does": "Defines the main component that renders the trigger element and the popup with fare and tax details."
         },
         {
           "name": "fmt",
-          "does": "Formats monetary values with a currency code and two decimal places."
+          "does": "Formats numeric values into currency strings based on the provided currency code."
         },
         {
           "name": "useRef",
-          "does": "Creates a reference to the trigger element for positioning calculations."
+          "does": "Creates a reference to the trigger element for calculating its position."
         },
         {
           "name": "useEffect",
-          "does": "Updates popup position dynamically when the active popup changes."
+          "does": "Updates the popup's position dynamically when the active popup changes."
+        },
+        {
+          "name": "useState",
+          "does": "Manages the state for the popup's style (positioning)."
         },
         {
           "name": "onToggle",
@@ -61,40 +67,40 @@
     "src/app/[locale]/Refund/component/RefundedDataTable.tsx": {
       "hash": "8d8982cf05afd5c1360c36ec39b7a475665a72e5",
       "truncated": false,
-      "summary": "The file defines a React component that displays a table summarizing refund data for passengers, including amounts paid, penalties, refunds, and statuses, with collapsible cards for detailed views and interactive popups for amount breakdowns.",
-      "business_function": "Supports the display and management of refund data for passengers in a flight booking system.",
+      "summary": "The file defines a React component that renders a table displaying refund data for passengers, including payment details, amounts, and statuses, with collapsible cards for each passenger's information.",
+      "business_function": "Displays detailed refund data for passengers, enabling users to view and interact with refund-related information.",
       "responsibilities": [
-        "Render refund data in a structured table format.",
-        "Provide collapsible cards for detailed passenger refund information.",
-        "Enable interactive popups for detailed breakdowns of amounts.",
-        "Handle state for open cards and active popups."
+        "Render a table of refund data for passengers.",
+        "Provide collapsible cards for individual passenger details.",
+        "Format and display payment, refund, and penalty amounts.",
+        "Handle user interactions such as toggling cards and popups."
       ],
       "inputs": [
         "Refund data mapped via `mapRefundData()`.",
-        "State for open cards (`openCards`).",
-        "State for active popups (`activePopup`)."
+        "State variables for open cards and active popups.",
+        "Props for formatting and rendering refund-related information."
       ],
       "outputs_and_side_effects": [
-        "Renders a section with refund data or an empty state message.",
-        "Updates state for open cards and active popups.",
-        "Displays interactive popups for amount breakdowns."
+        "Renders a table with collapsible cards for refund data.",
+        "Displays formatted amounts and statuses.",
+        "Handles user interactions like toggling cards and popups."
       ],
       "key_symbols": [
         {
           "name": "RefundedDataTable",
-          "does": "Main component rendering refund data for passengers."
-        },
-        {
-          "name": "CollapsibleCard",
-          "does": "Renders collapsible cards for detailed passenger refund information."
-        },
-        {
-          "name": "AmountPopup",
-          "does": "Displays interactive popups for detailed breakdowns of amounts."
+          "does": "Renders the main UI for displaying refund data in a table format with collapsible cards."
         },
         {
           "name": "mapRefundData",
-          "does": "Maps raw refund data into a structured format for rendering."
+          "does": "Maps refund data for passengers to be displayed in the table."
+        },
+        {
+          "name": "CollapsibleCard",
+          "does": "Renders collapsible cards for each passenger's refund details."
+        },
+        {
+          "name": "AmountPopup",
+          "does": "Displays detailed breakdowns of amounts in a popup when triggered."
         },
         {
           "name": "formatAmountWithCode",
@@ -102,20 +108,19 @@
         },
         {
           "name": "getPassengerSummary",
-          "does": "Calculates summary data for each passenger's refunds."
+          "does": "Calculates summary data for each passenger, including paid amount, cancellation fee, refunded amount, and status."
         }
       ]
     },
     "src/app/[locale]/Refund/component/collabsiblecard.tsx": {
       "hash": "273ac227b6f11399437dc2e5a9fb1c8453bdad1f",
       "truncated": false,
-      "summary": "This file defines a reusable collapsible card component that can toggle between open and closed states, display dynamic content, and handle various visual and functional configurations based on props.",
-      "business_function": "Supports user interaction and dynamic content display in the flight booking refund process.",
+      "summary": "This file defines a reusable collapsible card component that toggles between open and closed states, displaying dynamic content based on its props.",
+      "business_function": "Supports user interaction by organizing and displaying information in a collapsible format, useful for sections like flight details, passenger information, or order confirmation.",
       "responsibilities": [
         "Render a collapsible card UI with dynamic styles and content.",
-        "Handle user interactions such as toggling the card open or closed.",
-        "Display additional content or icons based on the card's state and props.",
-        "Support conditional rendering for loading states, disabled states, and specific sections like passenger details or order confirmation."
+        "Handle user interactions like toggling the card's open/closed state.",
+        "Display additional content such as headers, loading indicators, or completion icons based on props."
       ],
       "inputs": [
         "title: The title of the card.",
@@ -125,25 +130,23 @@
         "disabled: Boolean indicating whether the card is disabled.",
         "isActive: Boolean indicating whether the card is active.",
         "headerContent: Additional content to display in the header.",
-        "collapsedContent: Content to display when the card is collapsed.",
+        "collapsedContent: Content to display when the card is closed.",
         "isLoading: Boolean indicating whether the card is in a loading state.",
         "loadingComponent: Component to display during loading.",
         "isCompleted: Boolean indicating whether the card's task is completed.",
-        "isFlightsSection: Boolean indicating if the card is part of the flights section.",
-        "isOrderConfirmation: Boolean indicating if the card is part of the order confirmation section.",
-        "isPassengerDetails: Boolean indicating if the card is part of the passenger details section."
+        "isFlightsSection: Boolean for specific styling related to flight sections.",
+        "isOrderConfirmation: Boolean for specific styling related to order confirmation.",
+        "isPassengerDetails: Boolean for specific styling related to passenger details."
       ],
       "outputs_and_side_effects": [
         "Renders a collapsible card with dynamic styles and content.",
         "Handles user interaction for toggling the card state.",
-        "Displays loading content or children based on the loading state.",
-        "Shows visual indicators like icons for completed tasks.",
-        "Applies conditional styles based on props."
+        "Displays loading indicators or completion icons based on props."
       ],
       "key_symbols": [
         {
           "name": "ChevronDown",
-          "does": "Displays a chevron icon that rotates based on the card's open state."
+          "does": "Displays a chevron icon that rotates based on the card's open/closed state."
         },
         {
           "name": "FaCheckCircle",
@@ -155,42 +158,45 @@
         },
         {
           "name": "styles",
-          "does": "Provides CSS styles for various card states and sections."
+          "does": "Provides CSS classes for styling the card and its elements."
         }
       ]
     },
     "src/app/[locale]/Refund/component/passengerCard.tsx": {
       "hash": "07c693fc79645cfcf521c7e42749bd6e76bbbe73",
       "truncated": false,
-      "summary": "This file defines a React component that renders a styled card displaying refund-related information for passengers.",
+      "summary": "This file defines a React component that renders a styled card displaying headers for refund-related information.",
       "business_function": "Supports the display of refund details for passengers in the flight-booking UI.",
       "responsibilities": [
-        "Render a styled card with headers for refund-related details.",
-        "Apply CSS styles to the card using imported styles."
+        "Render a styled card with headers for refund-related data.",
+        "Apply CSS styles to the card layout."
       ],
       "inputs": [
-        "No explicit props, params, or requests are received in this file."
+        "No explicit props or parameters are received in this file."
       ],
       "outputs_and_side_effects": [
-        "Renders a styled card with headers for refund-related details.",
-        "Applies CSS styles from the imported stylesheet."
+        "Renders a styled card component in the UI."
       ],
       "key_symbols": [
         {
           "name": "PassengerCard",
-          "does": "Renders a styled card with refund-related headers."
+          "does": "Defines the main React component that renders the refund-related card."
         },
         {
           "name": "styles.CardContainer",
-          "does": "Applies container styling to the card."
+          "does": "Applies CSS styles to the outer container of the card."
         },
         {
           "name": "styles.CardHeader",
-          "does": "Applies header styling to the card."
+          "does": "Applies CSS styles to the header section of the card."
         },
         {
           "name": "styles.CardBody",
-          "does": "Applies body styling to the card."
+          "does": "Applies CSS styles to the body section of the card."
+        },
+        {
+          "name": "mapRefundData",
+          "does": "Imported but unused in this file; no runtime effect."
         }
       ]
     },
@@ -247,49 +253,37 @@
     "src/app/[locale]/(primebooking)/page.tsx": {
       "hash": "2e651c82e35dce44ab984125a438d8ac64dfa3f4",
       "truncated": false,
-      "summary": "This file defines the main page of a flight-booking application, dynamically rendering different modules based on user permissions and roles.",
-      "business_function": "Supports flight booking and order management by providing a user interface tailored to permissions.",
+      "summary": "This file defines the main page of a flight-booking UI, dynamically rendering different modules based on user permissions and roles.",
+      "business_function": "Supports flight booking and order management based on user permissions.",
       "responsibilities": [
         "Render the appropriate module (create order, manage order, or access denied) based on user permissions.",
-        "Initialize feature mapping and authentication token.",
-        "Manage navigation state based on permissions.",
-        "Reset state when navigating between modules."
+        "Initialize and load feature mapping and permissions for role-based access control.",
+        "Manage navigation state and user session data.",
+        "Handle state updates for booking steps and manage order results."
       ],
       "inputs": [
-        "User session data (roles, permissions).",
-        "Global store states (feature mapping, field permissions, active step).",
-        "Environment variables (NEXT_PUBLIC_FEATURE_MAPPING_FLAG)."
+        "User session data via `useSession`.",
+        "Global store states such as `featureMapping`, `fieldPermissions`, `userRoles`, `currentRequestScope`, and `requiredFields`.",
+        "Environment variable `NEXT_PUBLIC_FEATURE_MAPPING_FLAG`."
       ],
       "outputs_and_side_effects": [
-        "Renders UI components based on permissions.",
-        "Logs feature mapping and errors.",
-        "Updates global store states (e.g., active step, manage order result).",
-        "Navigates between modules based on permissions."
+        "Renders the UI based on user permissions (create order, manage order, or access denied).",
+        "Logs feature mapping and errors during feature mapping loading.",
+        "Updates global store states such as `activeStep` and `manageOrderResult`.",
+        "Calls `loadFeatureMapping` to fetch feature mapping data."
       ],
       "key_symbols": [
-        {
-          "name": "useSession",
-          "does": "Fetches user session data including roles."
-        },
-        {
-          "name": "useGlobalStore",
-          "does": "Accesses global store states like permissions and feature mapping."
-        },
-        {
-          "name": "useStore",
-          "does": "Provides methods to update booking step state."
-        },
         {
           "name": "ProtectedRoute",
           "does": "Wraps the page to ensure only authenticated users can access it."
         },
         {
           "name": "PrimeBooking",
-          "does": "Renders the flight booking module."
+          "does": "Renders the flight booking module when the user has 'create_order' permission."
         },
         {
           "name": "ManageOrder",
-          "does": "Renders the order management module."
+          "does": "Renders the order management module when the user has 'manage_order' permission."
         },
         {
           "name": "ManageOrderConfirmation",
@@ -297,41 +291,69 @@
         },
         {
           "name": "ComponentVisibilityWrapper",
-          "does": "Controls visibility of components based on feature mapping."
+          "does": "Controls visibility of components based on feature mapping and permissions."
+        },
+        {
+          "name": "useGlobalStore",
+          "does": "Accesses global store states such as permissions, roles, and feature mapping."
+        },
+        {
+          "name": "useSession",
+          "does": "Retrieves session data for the logged-in user."
+        },
+        {
+          "name": "useMemo",
+          "does": "Determines which module to render based on permissions and roles."
+        },
+        {
+          "name": "useEffect",
+          "does": "Handles side effects such as loading feature mapping, resetting state, and aligning navigation state."
         }
       ]
     },
     "src/app/[locale]/Refund/constantvalues.ts": {
       "hash": "384fd6e7ea5be84227d7a42ce45feea38341eef9",
       "truncated": false,
-      "summary": "Defines and exports a constant object containing formatted text labels for refund-related terms.",
-      "business_function": "Supports the display of refund-related information in the flight-booking UI.",
+      "summary": "Defines and exports a constant object containing formatted text labels for ticket-related statuses.",
+      "business_function": "Supports the display of consistent and localized text labels for refund-related statuses in the flight-booking UI.",
       "responsibilities": [
-        "Provide consistent text labels for refund-related terms across the application."
+        "Provide formatted text labels for ticket statuses such as 'E-Ticket', 'Refundable', and 'Non-Refundable'."
       ],
       "inputs": [
         "None directly; the exported object is used by other parts of the application."
       ],
       "outputs_and_side_effects": [
-        "Provides text labels for rendering in the UI."
+        "Provides text labels for rendering in the UI or other components."
       ],
       "key_symbols": [
         {
           "name": "formatedText",
-          "does": "Stores formatted text labels for 'E-Ticket', 'Refundable', and 'Non-Refundable' terms."
+          "does": "Stores and exports formatted text labels for ticket statuses."
+        },
+        {
+          "name": "eticket",
+          "does": "Represents the label for 'E-Ticket'."
+        },
+        {
+          "name": "refundable",
+          "does": "Represents the label for 'Refundable'."
+        },
+        {
+          "name": "nonrefundable",
+          "does": "Represents the label for 'Non-Refundable'."
         }
       ]
     },
     "src/app/[locale]/Refund/page.tsx": {
       "hash": "38dc87c5ea4f38dfc31fec9d1084fc1828e65dbb",
       "truncated": false,
-      "summary": "This file renders a refund-related data table component at runtime.",
-      "business_function": "Supports displaying refund data to users.",
+      "summary": "This file renders a refund data table component at runtime.",
+      "business_function": "Supports displaying refunded transaction data to users.",
       "responsibilities": [
         "Render the RefundedDataTable component."
       ],
       "inputs": [
-        "locale parameter from the URL."
+        "No direct inputs; relies on the RefundedDataTable component for data handling."
       ],
       "outputs_and_side_effects": [
         "Renders the RefundedDataTable component to the UI."
@@ -343,7 +365,7 @@
         },
         {
           "name": "RefundedDataTable",
-          "does": "Displays refund-related data in a table format."
+          "does": "Displays refunded transaction data (specific functionality not visible in this file)."
         }
       ]
     },
@@ -351,122 +373,124 @@
       "hash": "cadb6b3137631461b35a5f40d302013e6486f1ae",
       "truncated": false,
       "summary": "Defines TypeScript interfaces for the structure of a JSON object related to canceling and refunding flight bookings.",
-      "business_function": "Supports the representation and manipulation of refund-related data for flight bookings.",
+      "business_function": "Supports the ability to manage flight booking cancellations and refunds by providing a structured data model.",
       "responsibilities": [
-        "Defines the structure of refund-related data, including refund options, amounts, penalties, and payment methods.",
-        "Provides type safety for handling refund-related JSON data in the application."
+        "Defines the structure of data related to flight booking cancellations and refunds.",
+        "Ensures type safety for handling refund-related data in the application."
       ],
       "inputs": [
-        "JSON data conforming to the defined interfaces, such as cancelAndRefund.json."
+        "JSON data representing cancellation and refund details, including order IDs, refund options, payment methods, and currency dictionaries."
       ],
       "outputs_and_side_effects": [
-        "Ensures type-safe processing of refund-related data within the application.",
-        "No direct runtime outputs or side effects; serves as a schema for data handling."
+        "Provides a structured and type-safe representation of refund-related data for use in the application."
       ],
       "key_symbols": [
         {
           "name": "CancelAndRefund",
-          "does": "Represents the root structure for refund-related data, including order details and dictionaries."
+          "does": "Represents the root structure of the cancellation and refund JSON data."
         },
         {
           "name": "Data",
-          "does": "Contains order-specific refund details, such as refund status and options."
+          "does": "Contains the order ID and detailed refund information."
         },
         {
           "name": "RefundOption",
-          "does": "Represents individual refund options, including amounts, penalties, and payment methods."
+          "does": "Represents individual refund options, including amounts, penalties, and refund methods."
         },
         {
-          "name": "Amount",
-          "does": "Defines monetary values with associated currency codes."
+          "name": "RefundAmounts",
+          "does": "Defines the breakdown of refund amounts, including base, taxes, and total."
+        },
+        {
+          "name": "RefundMethodOption",
+          "does": "Specifies available refund methods and associated payment details."
         },
         {
           "name": "Dictionaries",
-          "does": "Provides additional metadata, such as currency details."
+          "does": "Provides a mapping of currency codes to their details, such as name and decimal places."
         }
       ]
     },
     "src/app/[locale]/Refund/types/refund.type.ts": {
       "hash": "a2e631200191f0e38ea62fdc4cc76f3ee3d7cea5",
       "truncated": false,
-      "summary": "Defines TypeScript interfaces for structuring refund-related data in a flight booking application.",
-      "business_function": "Supports the representation and organization of refund-related data for passengers and services.",
+      "summary": "Defines TypeScript interfaces for refund-related data structures used in the flight-booking UI.",
+      "business_function": "Supports the representation and manipulation of refund-related data for passengers and services.",
       "responsibilities": [
-        "Defines the structure of passenger information.",
-        "Specifies the format for tax details.",
-        "Outlines payment method details.",
-        "Structures the amount breakdown for services.",
-        "Organizes refund data for passengers and associated services."
+        "Defines the structure of passenger data.",
+        "Defines the structure of tax details.",
+        "Defines the structure of payment methods.",
+        "Defines the structure of amounts related to services.",
+        "Defines the structure of refund data for passengers and services."
       ],
       "inputs": [
-        "Data objects conforming to the defined interfaces, such as passenger details, tax information, payment methods, service data, and refund data."
+        "No runtime inputs; provides type definitions for other parts of the application."
       ],
       "outputs_and_side_effects": [
-        "Provides a standardized structure for refund-related data to be used in other parts of the application.",
-        "No direct runtime outputs or side effects; serves as a type definition for compile-time validation."
+        "No direct outputs or side effects; ensures type safety during development and runtime."
       ],
       "key_symbols": [
         {
           "name": "passenger",
-          "does": "Defines the structure for passenger information, including ID, name, and type."
+          "does": "Represents a passenger's basic information including ID, name, and type."
         },
         {
           "name": "Tax",
-          "does": "Specifies the structure for tax details, including value, currency, code, and category."
+          "does": "Represents tax details such as value, currency, code, and category."
         },
         {
           "name": "PaymentMethod",
-          "does": "Outlines the structure for payment method details, including type and card number."
+          "does": "Represents payment method details including type and card number."
         },
         {
           "name": "Amount",
-          "does": "Structures the breakdown of amounts, including base fare and taxes."
+          "does": "Represents fare and tax details for a service."
         },
         {
           "name": "serviceData",
-          "does": "Defines the structure for service-related data, including type, amounts, payment, and status."
+          "does": "Represents detailed information about a service, including amounts, payment, and status."
         },
         {
           "name": "refundData",
-          "does": "Organizes refund-related data for passengers and their associated services."
+          "does": "Represents refund-related data for a passenger and their associated services."
         }
       ]
     },
     "src/app/[locale]/Refund/utils/refundMapper.ts": {
       "hash": "df9e0a7ecb10e74db0c081069c74cb7e90ad3519",
       "truncated": false,
-      "summary": "This file maps raw refund eligibility data and passenger data into a structured format for use in the flight-booking UI.",
-      "business_function": "Supports refund processing by transforming raw data into structured refund and passenger information.",
+      "summary": "This file maps raw refund-related data into a structured format for passengers and their services, preparing it for use in the UI or other parts of the application.",
+      "business_function": "Supports refund processing by transforming raw data into a structured format for passengers and their refundable services.",
       "responsibilities": [
-        "Map raw refund eligibility data into structured refund data.",
-        "Map passenger data into structured passenger information.",
-        "Transform tax, amount, and payment details into reusable formats."
+        "Map raw tax data into a structured format.",
+        "Map raw amount data into a structured format including base fare and taxes.",
+        "Map passenger data from mock data into a structured format.",
+        "Map refund eligibility data for travelers into a structured format, including services and payment details."
       ],
       "inputs": [
-        "mockData from '../types/mockData.json'",
-        "PassengerMockData from '../types/passengerMock.json'",
-        "Traveler and travel document data from mockData"
+        "Mock data from `mockData.json` and `passengerMock.json`.",
+        "Traveler refund eligibility data from `mockData.data.RetriveOrderRefundEligiblities.data.travelers`."
       ],
       "outputs_and_side_effects": [
-        "Returns structured passenger data via mapPassengers()",
-        "Returns structured refund data via mapRefundData()"
+        "Returns structured passenger data via `mapPassengers()`.",
+        "Returns structured refund data for passengers and their services via `mapRefundData()`."
       ],
       "key_symbols": [
         {
           "name": "mapTaxes",
-          "does": "Transforms raw tax data into a structured format."
+          "does": "Transforms raw tax data into a structured format with value, currency code, code, and category."
         },
         {
           "name": "mapAmount",
-          "does": "Maps raw amount data (base fare, taxes, total) into a structured format."
+          "does": "Transforms raw amount data into a structured format including base fare and taxes."
         },
         {
           "name": "mapPassengers",
-          "does": "Maps raw passenger data into structured passenger objects."
+          "does": "Maps passenger mock data into a structured format with passenger ID, name, and type."
         },
         {
           "name": "mapRefundData",
-          "does": "Maps refund eligibility data into structured refund objects, including services and payment details."
+          "does": "Maps refund eligibility data into a structured format for passengers and their refundable services, including payment details and amounts."
         }
       ]
     },
